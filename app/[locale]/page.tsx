@@ -2,7 +2,8 @@ import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { Hero } from "@/components/Hero";
-import { ServiceCard } from "@/components/ServiceCard";
+import Image from "next/image";
+import { ArrowUpRight, Bot, CalendarDays, FileText, Layers, Mail, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { GuideCTA } from "@/components/GuideCTA";
@@ -60,6 +61,91 @@ export default function Home() {
     <>
       <Hero />
 
+      {/* Services */}
+      <section className="mx-auto max-w-[1300px] px-[5vw] pb-16 pt-6">
+        <h2 className="mb-9 text-center font-heading text-[clamp(28px,3.2vw,38px)] font-bold text-ink">
+          {t("servicesTitle")}
+        </h2>
+        <div className="grid gap-5 md:grid-cols-3">
+          {[
+            { Ico: Zap, img: "/home/icon-gears.png", title: t("s1Title"), desc: t("s1Desc") },
+            { Ico: Bot, img: "/home/icon-robot.png", title: t("s2Title"), desc: t("s2Desc") },
+            { Ico: Layers, img: "/home/icon-puzzle.png", title: t("s3Title"), desc: t("s3Desc") },
+          ].map(({ Ico, img, title, desc }) => (
+            <Link
+              key={title}
+              href="/services"
+              className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-br from-white/[0.04] to-transparent p-6 transition hover:border-brand/40"
+            >
+              <div className="min-w-0 flex-1">
+                <div className="mb-4 flex items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand-bright">
+                    <Ico aria-hidden className="h-6 w-6" />
+                  </span>
+                  <h3 className="font-heading text-[22px] font-bold text-ink">{title}</h3>
+                </div>
+                <p className="text-[14.5px] leading-[1.55] text-ink/80">{desc}</p>
+              </div>
+              <Image src={img} alt="" width={110} height={110} className="hidden shrink-0 mix-blend-lighten transition [mask-image:radial-gradient(circle,#000_55%,transparent_72%)] group-hover:scale-105 sm:block" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Case study */}
+      <section className="relative mx-auto grid max-w-[1300px] items-center gap-10 px-[5vw] pb-24 pt-6 lg:grid-cols-[0.75fr_1.25fr]">
+        <div>
+          <span className="inline-block rounded-full border border-brand/50 px-3.5 py-1 text-[13.5px] font-semibold text-brand-bright">
+            {t("caseKicker")}
+          </span>
+          <h2 className="mt-3 font-heading text-[clamp(26px,2.8vw,34px)] font-bold leading-[1.15] text-ink">
+            {t("caseTitle")}
+          </h2>
+          <p className="mt-4 text-[16px] leading-[1.6] text-ink/85">{t("caseDesc")}</p>
+          <Link
+            href="/realisations"
+            className="mt-7 inline-flex items-center gap-3 rounded-xl border border-brand/70 px-7 py-3 font-semibold text-ink transition hover:bg-brand/10"
+          >
+            {t("caseCta")}
+            <ArrowUpRight aria-hidden className="h-4 w-4 text-brand-bright rtl:-scale-x-100" />
+          </Link>
+        </div>
+
+        {/* Workflow diagram: trigger → AI agent → (task | email) */}
+        <div className="relative overflow-hidden rounded-[28px] border border-white/[0.09] bg-gradient-to-br from-white/[0.04] to-transparent p-5 sm:p-6">
+          <div aria-hidden className="pointer-events-none absolute -bottom-24 -end-24 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
+          <div className="relative flex flex-col items-stretch gap-3 xl:flex-row xl:items-center">
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 xl:flex-1">
+              <CalendarDays aria-hidden className="h-7 w-7 shrink-0 text-ink/80" />
+              <div>
+                <p className="font-semibold text-ink">{t("flowTrigger")}</p>
+                <p className="text-[12.5px] text-ink/70">{t("flowTriggerSub")}</p>
+              </div>
+            </div>
+            <span aria-hidden className="self-center text-ink/60 max-xl:rotate-90 rtl:xl:-scale-x-100">→</span>
+            <div className="flex items-center gap-3 whitespace-nowrap rounded-xl border-2 border-brand-bright/80 bg-brand/[0.06] px-4 py-3 shadow-[0_0_24px_rgba(198,255,0,0.25)]">
+              <Bot aria-hidden className="h-7 w-7 shrink-0 text-brand-bright" />
+              <div>
+                <p className="font-semibold text-ink">{t("flowAgent")}</p>
+                <p className="text-[12.5px] text-ink/70">{t("flowAgentSub")}</p>
+              </div>
+            </div>
+            <span aria-hidden className="self-center text-ink/60 max-xl:rotate-90 rtl:xl:-scale-x-100">→</span>
+            <div className="flex flex-col gap-3 xl:shrink-0">
+              {[
+                { Ico: FileText, label: t("flowTask") },
+                { Ico: Mail, label: t("flowEmail") },
+              ].map(({ Ico, label }) => (
+                <div key={label} className="flex items-center gap-3 whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5">
+                  <Ico aria-hidden className="h-6 w-6 shrink-0 text-ink/80" />
+                  <p className="text-[14.5px] font-semibold text-ink">{label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Clients strip */}
       <section className="border-y border-white/[0.05] bg-[#0D0F17]/60 py-6">
         <div className="mx-auto max-w-[1200px] px-[6vw]">
@@ -103,27 +189,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services */}
-      <section className="relative mx-auto max-w-[1200px] px-[6vw] py-16">
-        <div className="mb-2 font-mono text-[12.5px] uppercase tracking-[0.08em] text-brand-bright">
-          {t("kicker")}
-        </div>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-heading text-3xl font-bold text-ink">{t("servicesTitle")}</h2>
-          <Link
-            href="/services"
-            className="text-[14.5px] font-medium text-brand-bright transition hover:text-brand"
-          >
-            {t("ctaSecondary")} →
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          <ServiceCard icon="⚙️" title={t("s1Title")} description={t("s1Desc")} />
-          <ServiceCard icon="🤖" title={t("s2Title")} description={t("s2Desc")} />
-          <ServiceCard icon="🔗" title={t("s3Title")} description={t("s3Desc")} />
-        </div>
-      </section>
-
       {/* Process steps */}
       <section className="mx-auto max-w-[1100px] px-[6vw] py-20">
         <div className="mb-2 font-mono text-[12px] uppercase tracking-[0.1em] text-[#8FD400]">
@@ -136,7 +201,7 @@ export default function Home() {
           {/* Connector line */}
           <div className="absolute left-0 right-0 top-[28px] hidden h-px bg-gradient-to-r from-transparent via-[#8FD400]/20 to-transparent md:block" />
           {processSteps.map((step, i) => (
-            <div key={step.num} className="relative flex flex-col gap-4 rounded-[18px] border border-white/[0.07] bg-[#12141C] p-6">
+            <div key={step.num} className="relative flex flex-col gap-4 rounded-2xl border border-white/[0.09] bg-gradient-to-br from-white/[0.04] to-transparent p-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#8FD400]/10 text-xl">
                   <Icon name={step.icon} />
@@ -181,7 +246,7 @@ export default function Home() {
               return (
                 <div
                   key={i}
-                  className="flex flex-col rounded-[20px] border border-white/[0.07] bg-[#12141C] p-7"
+                  className="flex flex-col rounded-2xl border border-white/[0.09] bg-gradient-to-br from-white/[0.04] to-transparent p-7"
                 >
                   {/* Stars */}
                   <div className="mb-3 flex gap-0.5 text-[#F5A623]">
