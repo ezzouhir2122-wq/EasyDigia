@@ -73,7 +73,7 @@ export function ContactForm() {
       </div>
       <label className="grid gap-1.5 text-[14px] text-muted">
         {t("service")}
-        <select name="service" defaultValue="" className={`${field} bg-base`}>
+        <select name="service" defaultValue="" className={`${field} bg-base [color-scheme:dark] [&>option]:bg-base [&>option]:text-ink`}>
           <option value="">{t("servicePlaceholder")}</option>
           {services.map((s) => (
             <option key={s.title} value={s.title}>{s.title}</option>
