@@ -210,3 +210,8 @@
     animation: none !important;
   }
 }
+
+/* Anchors (e.g. /realisations#easybarber) land below the sticky header */
+html {
+  scroll-padding-top: 6rem;
+}

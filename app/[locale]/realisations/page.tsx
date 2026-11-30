@@ -53,6 +53,7 @@ type Project = {
 };
 
 type Case = {
+  id: string; // anchor used by blog articles: /realisations#<id>
   sector: string;
   icon: string;
   tag: string;
@@ -152,6 +153,7 @@ const PROJECTS: Project[] = [
 
 const CASES: Case[] = [
   {
+    id: "relances-agence-immobiliere",
     sector: "Immobilier",
     icon: "🔄",
     tag: "Automatisation",
@@ -168,6 +170,7 @@ const CASES: Case[] = [
     ],
   },
   {
+    id: "chatbot-whatsapp-mode",
     sector: "Mode & Retail",
     icon: "🤖",
     tag: "Chatbot IA",
@@ -184,6 +187,7 @@ const CASES: Case[] = [
     ],
   },
   {
+    id: "onboarding-automatise",
     sector: "Industrie",
     icon: "⚙️",
     tag: "Automatisation RH",
@@ -200,6 +204,7 @@ const CASES: Case[] = [
     ],
   },
   {
+    id: "dashboard-ia-restaurants",
     sector: "Restauration",
     icon: "📈",
     tag: "Dashboard IA",
@@ -249,6 +254,7 @@ export default function Realisations() {
           {PROJECTS.map((p) => (
             <a
               key={p.name}
+              id={p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -322,6 +328,7 @@ export default function Realisations() {
             {CASES.map((c, i) => (
               <div
                 key={i}
+                id={c.id}
                 className="overflow-hidden rounded-[22px] border border-white/[0.07] bg-[#12141C]"
               >
                 <div className="h-[2px] w-full bg-gradient-to-r from-[#8FD400] to-[#C6FF00] opacity-50" />
