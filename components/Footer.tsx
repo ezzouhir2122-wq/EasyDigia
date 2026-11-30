@@ -14,12 +14,12 @@ export function Footer() {
           </div>
           <p className="text-[13.5px] leading-[1.6] text-muted">{t("tagline")}</p>
         </div>
-        <div className="flex flex-wrap gap-[60px]">
+        <div className="flex w-full flex-wrap gap-x-[60px] gap-y-8 md:w-auto">
           <div>
             <div className="mb-4 font-mono text-[11.5px] uppercase tracking-[0.06em] text-muted/70">
               {t("navLabel")}
             </div>
-            <div className="flex flex-col gap-2.5">
+            <div className="grid grid-cols-2 gap-x-10 gap-y-2.5">
               <Link href="/" className="text-[14px] text-muted hover:text-ink">
                 {nav("home")}
               </Link>
