@@ -178,6 +178,21 @@
   display: none;
 }
 /* Comparison table */
+.prose-blog ol {
+  list-style: decimal;
+  padding-inline-start: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.prose-blog ol li {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #AEB4C2;
+  margin-bottom: 0.5rem;
+}
+.prose-blog ol li::marker {
+  color: #8FD400;
+  font-weight: 700;
+}
 .prose-blog table {
   width: 100%;
   border-collapse: collapse;
@@ -209,4 +224,9 @@
   .animate-shimmer {
     animation: none !important;
   }
+}
+
+/* Anchors (e.g. /realisations#easybarber) land below the sticky header */
+html {
+  scroll-padding-top: 6rem;
 }

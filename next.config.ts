@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { BLOG_DUPLICATE_REDIRECTS } from "./config/blog-redirects";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -28,6 +29,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...BLOG_DUPLICATE_REDIRECTS,
       // /solutions/:slug → /fr/solutions/:slug
       {
         source: "/solutions/:slug*",
