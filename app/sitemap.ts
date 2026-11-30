@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { getAllPseoSlugs } from "@/config/pseo-data";
 import { getSupabaseAdmin } from "@/lib/supabase";
 
+// Blog articles are inserted straight into Supabase by the weekly task: rebuild hourly, not only at deploy
+export const revalidate = 3600;
+
 const BASE_URL = "https://www.easydigia.com";
 const LOCALES = ["fr", "en", "ar"];
 const ROUTES = [
