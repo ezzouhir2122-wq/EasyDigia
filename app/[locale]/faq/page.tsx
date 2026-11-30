@@ -48,7 +48,7 @@ export default function FAQ() {
         <h1 className="font-heading text-[clamp(32px,5vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-[#F5F6FA]">
           {t("title")}
         </h1>
-        <p className="mx-auto mt-5 max-w-[580px] text-[17px] leading-[1.65] text-[#9BA1B0]">
+        <p className="mx-auto mt-5 max-w-[580px] text-[17px] leading-[1.65] text-[#AEB4C2]">
           {t("sub")}
         </p>
       </section>

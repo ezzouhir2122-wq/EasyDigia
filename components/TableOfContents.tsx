@@ -43,7 +43,7 @@ export function TableOfContents() {
 
   return (
     <nav className="sticky top-24 hidden max-h-[calc(100vh-120px)] overflow-y-auto xl:block">
-      <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[#9BA1B0]/50">
+      <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[#AEB4C2]/50">
         Dans cet article
       </p>
       <ul className="flex flex-col gap-1.5">
@@ -58,7 +58,7 @@ export function TableOfContents() {
               className={`block text-[13px] leading-[1.4] transition ${
                 active === h.id
                   ? "font-semibold text-[#8FD400]"
-                  : "text-[#9BA1B0] hover:text-[#F5F6FA]"
+                  : "text-[#AEB4C2] hover:text-[#F5F6FA]"
               }`}
             >
               {h.text}

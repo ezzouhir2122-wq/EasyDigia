@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -35,7 +36,7 @@ export default function About() {
           <h1 className="font-heading text-[clamp(32px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F5F6FA]">
             {t("title")}
           </h1>
-          <p className="mt-5 max-w-[580px] text-[17px] leading-[1.65] text-[#9BA1B0]">
+          <p className="mt-5 max-w-[580px] text-[17px] leading-[1.65] text-[#AEB4C2]">
             {t("intro")}
           </p>
         </div>
@@ -54,7 +55,7 @@ export default function About() {
       {/* Stats */}
       <section className="relative z-[5] border-y border-white/[0.06] bg-[#0D0F17]">
         <div className="mx-auto max-w-[1000px] px-[6vw] py-12">
-          <p className="mb-8 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-[#9BA1B0]/60">
+          <p className="mb-8 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-[#AEB4C2]/60">
             {t("statsLabel")}
           </p>
           <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
@@ -63,7 +64,7 @@ export default function About() {
                 <p className="font-heading text-[clamp(32px,5vw,44px)] font-bold leading-none text-[#C6FF00]">
                   {s.value}
                 </p>
-                <p className="mt-2 text-[13px] text-[#9BA1B0]">{s.label}</p>
+                <p className="mt-2 text-[13px] text-[#AEB4C2]">{s.label}</p>
               </div>
             ))}
           </div>
@@ -74,17 +75,17 @@ export default function About() {
       <section className="relative z-[5] mx-auto grid max-w-[1000px] gap-6 px-[6vw] py-16 md:grid-cols-2">
         <div className="rounded-[18px] border border-white/[0.08] bg-[#12141C] p-9">
           <div className="mb-4 flex h-[52px] w-[52px] items-center justify-center rounded-[13px] bg-[#8FD400]/10 text-2xl">
-            🎯
+            <Icon name="🎯" />
           </div>
           <h2 className="font-heading text-2xl font-semibold text-[#F5F6FA]">{t("missionTitle")}</h2>
-          <p className="mt-3 text-[15px] leading-[1.7] text-[#9BA1B0]">{t("mission")}</p>
+          <p className="mt-3 text-[15px] leading-[1.7] text-[#AEB4C2]">{t("mission")}</p>
         </div>
         <div className="rounded-[18px] border border-white/[0.08] bg-[#12141C] p-9">
           <div className="mb-4 flex h-[52px] w-[52px] items-center justify-center rounded-[13px] bg-[#8FD400]/10 text-2xl">
-            🧭
+            <Icon name="🧭" />
           </div>
           <h2 className="font-heading text-2xl font-semibold text-[#F5F6FA]">{t("approachTitle")}</h2>
-          <p className="mt-3 text-[15px] leading-[1.7] text-[#9BA1B0]">{t("approach")}</p>
+          <p className="mt-3 text-[15px] leading-[1.7] text-[#AEB4C2]">{t("approach")}</p>
         </div>
       </section>
 
@@ -94,7 +95,7 @@ export default function About() {
           <div className="mb-3 font-mono text-[12px] uppercase tracking-[0.1em] text-[#8FD400]">
             {t("storyTitle")}
           </div>
-          <p className="text-[17px] leading-[1.8] text-[#9BA1B0]">{t("story")}</p>
+          <p className="text-[17px] leading-[1.8] text-[#AEB4C2]">{t("story")}</p>
         </div>
       </section>
 
@@ -110,10 +111,10 @@ export default function About() {
               className="rounded-[18px] border border-white/[0.07] bg-[#12141C] p-7"
             >
               <div className="mb-4 flex h-[48px] w-[48px] items-center justify-center rounded-[12px] bg-[#8FD400]/10 text-[22px]">
-                {v.icon}
+                <Icon name={v.icon} />
               </div>
               <h3 className="mb-2 font-heading text-[17px] font-bold text-[#F5F6FA]">{v.title}</h3>
-              <p className="text-[14px] leading-[1.7] text-[#9BA1B0]">{v.desc}</p>
+              <p className="text-[14px] leading-[1.7] text-[#AEB4C2]">{v.desc}</p>
             </div>
           ))}
         </div>

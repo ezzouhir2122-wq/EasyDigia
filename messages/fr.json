@@ -100,7 +100,10 @@
     "quoteRequest": "Je souhaite recevoir une estimation ou un devis",
     "success": "Merci ! Nous vous répondrons rapidement.",
     "error": "Une erreur est survenue. Réessayez.",
-    "required": "Ce champ est requis."
+    "required": "Ce champ est requis.",
+    "servicePlaceholder": "Choisissez un service",
+    "serviceOther": "Autre / je ne sais pas encore",
+    "reassurance": "Réponse sous 24 h • sans engagement • vos données restent confidentielles"
   },
   "services": {
     "kicker": "Nos solutions",

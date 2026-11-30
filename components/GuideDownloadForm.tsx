@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/Icon";
 import { useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -30,7 +31,7 @@ export function GuideDownloadForm() {
   if (status === "success") {
     return (
       <div className="rounded-[16px] border border-brand/30 bg-brand/10 p-8 text-center">
-        <div className="mb-3 text-[40px]">📩</div>
+        <div className="mb-3 text-[40px]"><Icon name="📩" /></div>
         <h3 className="mb-2 text-[20px] font-bold text-ink">Vérifiez votre boîte email !</h3>
         <p className="mb-2 text-[14px] text-muted">
           Le guide a été envoyé à <strong className="text-ink">{form.email}</strong> en pièce jointe.
@@ -117,7 +118,7 @@ export function GuideDownloadForm() {
       </button>
 
       <p className="text-center text-[11px] text-muted">
-        🔒 Vos données sont confidentielles. Pas de spam, jamais.
+        <Icon name="🔒" /> Vos données sont confidentielles. Pas de spam, jamais.
       </p>
     </form>
   );

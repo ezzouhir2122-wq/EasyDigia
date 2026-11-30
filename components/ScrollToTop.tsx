@@ -17,7 +17,7 @@ export function ScrollToTop() {
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Retour en haut de page"
-      className="fixed bottom-[84px] right-6 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#12141C]/90 text-[18px] text-[#9BA1B0] shadow-lg backdrop-blur-sm transition hover:border-[#8FD400]/40 hover:text-[#8FD400] hover:shadow-[0_0_16px_rgba(143,212,0,0.15)]"
+      className="fixed bottom-[84px] right-6 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#12141C]/90 text-[18px] text-[#AEB4C2] shadow-lg backdrop-blur-sm transition hover:border-[#8FD400]/40 hover:text-[#8FD400] hover:shadow-[0_0_16px_rgba(143,212,0,0.15)]"
     >
       ↑
     </button>

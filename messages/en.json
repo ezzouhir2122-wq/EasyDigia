@@ -100,7 +100,10 @@
     "quoteRequest": "I would like to receive an estimate or quote",
     "success": "Thank you! We'll get back to you shortly.",
     "error": "Something went wrong. Please try again.",
-    "required": "This field is required."
+    "required": "This field is required.",
+    "servicePlaceholder": "Choose a service",
+    "serviceOther": "Other / not sure yet",
+    "reassurance": "Reply within 24 h • no commitment • your data stays confidential"
   },
   "services": {
     "kicker": "Our solutions",

@@ -46,7 +46,7 @@ export function AdminNav({ locale, active }: { locale: string; active: NavKey })
                 className={`rounded-[9px] px-3.5 py-1.5 text-[13.5px] font-medium transition ${
                   isActive
                     ? "bg-[#8FD400]/15 text-[#C6FF00] ring-1 ring-[#8FD400]/40"
-                    : "text-[#9BA1B0] hover:bg-white/[0.04] hover:text-[#F5F6FA]"
+                    : "text-[#AEB4C2] hover:bg-white/[0.04] hover:text-[#F5F6FA]"
                 }`}
               >
                 {item.label}
@@ -58,7 +58,7 @@ export function AdminNav({ locale, active }: { locale: string; active: NavKey })
         <button
           onClick={logout}
           disabled={loggingOut}
-          className="shrink-0 rounded-[9px] border border-white/10 px-3.5 py-1.5 text-[13px] text-[#9BA1B0] transition hover:border-red-500/40 hover:text-red-400 disabled:opacity-50"
+          className="shrink-0 rounded-[9px] border border-white/10 px-3.5 py-1.5 text-[13px] text-[#AEB4C2] transition hover:border-red-500/40 hover:text-red-400 disabled:opacity-50"
         >
           {loggingOut ? "Déconnexion…" : "⏻ Déconnexion"}
         </button>

@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/Icon";
 import { useEffect, useState } from "react";
 
 export function LeadMagnetModal() {
@@ -57,18 +58,18 @@ export function LeadMagnetModal() {
         <button
           onClick={dismiss}
           aria-label="Fermer"
-          className="absolute right-5 top-5 flex h-7 w-7 items-center justify-center rounded-full text-[#9BA1B0] transition hover:bg-white/10 hover:text-white"
+          className="absolute right-5 top-5 flex h-7 w-7 items-center justify-center rounded-full text-[#AEB4C2] transition hover:bg-white/10 hover:text-white"
         >
           ✕
         </button>
 
         {status === "ok" ? (
           <div className="py-6 text-center">
-            <div className="mb-4 text-4xl">📬</div>
+            <div className="mb-4 text-4xl"><Icon name="📬" /></div>
             <h3 className="mb-2 font-heading text-[22px] font-bold text-white">
               Guide envoyé !
             </h3>
-            <p className="text-[15px] text-[#9BA1B0]">
+            <p className="text-[15px] text-[#AEB4C2]">
               Vérifiez votre boîte mail. On vous contacte sous 24h pour en discuter.
             </p>
           </div>
@@ -80,7 +81,7 @@ export function LeadMagnetModal() {
             <h3 className="mb-2 font-heading text-[22px] font-bold leading-[1.2] text-white">
               5 automatisations pour PME marocaines
             </h3>
-            <p className="mb-6 text-[14px] leading-[1.65] text-[#9BA1B0]">
+            <p className="mb-6 text-[14px] leading-[1.65] text-[#AEB4C2]">
               Téléchargez notre guide PDF : les 5 processus que vous pouvez automatiser
               cette semaine pour gagner des heures chaque mois.
             </p>
@@ -92,7 +93,7 @@ export function LeadMagnetModal() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder-[#9BA1B0]/60 outline-none transition focus:border-[#8FD400]/40 focus:bg-white/[0.06]"
+                className="rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder-[#AEB4C2]/60 outline-none transition focus:border-[#8FD400]/40 focus:bg-white/[0.06]"
               />
               <input
                 type="email"
@@ -100,7 +101,7 @@ export function LeadMagnetModal() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder-[#9BA1B0]/60 outline-none transition focus:border-[#8FD400]/40 focus:bg-white/[0.06]"
+                className="rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder-[#AEB4C2]/60 outline-none transition focus:border-[#8FD400]/40 focus:bg-white/[0.06]"
               />
               <button
                 type="submit"
@@ -114,7 +115,7 @@ export function LeadMagnetModal() {
                   Une erreur est survenue. Réessayez.
                 </p>
               )}
-              <p className="text-center text-[11px] text-[#9BA1B0]/50">
+              <p className="text-center text-[11px] text-[#AEB4C2]/50">
                 Pas de spam. Désabonnement en 1 clic.
               </p>
             </form>

@@ -58,7 +58,7 @@ export default function Tarifs() {
         <h1 className="font-heading text-[clamp(32px,5vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-[#F5F6FA]">
           {t("title")}
         </h1>
-        <p className="mx-auto mt-5 max-w-[600px] text-[17px] leading-[1.65] text-[#9BA1B0]">
+        <p className="mx-auto mt-5 max-w-[600px] text-[17px] leading-[1.65] text-[#AEB4C2]">
           {t("sub")}
         </p>
       </section>
@@ -84,12 +84,12 @@ export default function Tarifs() {
               )}
 
               <div className="mb-6">
-                <div className="mb-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#9BA1B0]">
+                <div className="mb-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#AEB4C2]">
                   {plan.name}
                 </div>
                 <div className="flex items-end gap-1.5">
                   {plan.period && (
-                    <span className="mb-1 text-[13px] text-[#9BA1B0]">{plan.period}</span>
+                    <span className="mb-1 text-[13px] text-[#AEB4C2]">{plan.period}</span>
                   )}
                   <span
                     className={`font-heading text-[36px] font-bold leading-none ${
@@ -99,12 +99,12 @@ export default function Tarifs() {
                     {plan.price}
                   </span>
                   {plan.currency && (
-                    <span className="mb-1 text-[15px] font-medium text-[#9BA1B0]">
+                    <span className="mb-1 text-[15px] font-medium text-[#AEB4C2]">
                       {plan.currency}
                     </span>
                   )}
                 </div>
-                <p className="mt-3 text-[14px] leading-[1.6] text-[#9BA1B0]">{plan.desc}</p>
+                <p className="mt-3 text-[14px] leading-[1.6] text-[#AEB4C2]">{plan.desc}</p>
               </div>
 
               <ul className="mb-8 flex flex-col gap-2.5">
@@ -133,7 +133,7 @@ export default function Tarifs() {
         </div>
 
         {/* Sub CTA */}
-        <p className="mt-6 text-center text-[13px] text-[#9BA1B0]/60">{t("ctaSub")}</p>
+        <p className="mt-6 text-center text-[13px] text-[#AEB4C2]/60">{t("ctaSub")}</p>
       </section>
 
       {/* FAQ */}
@@ -149,7 +149,7 @@ export default function Tarifs() {
                 className="rounded-[16px] border border-white/[0.07] bg-[#12141C] p-6"
               >
                 <p className="mb-2 font-semibold text-[#F5F6FA]">{faq.q}</p>
-                <p className="text-[14.5px] leading-[1.65] text-[#9BA1B0]">{faq.a}</p>
+                <p className="text-[14.5px] leading-[1.65] text-[#AEB4C2]">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -166,7 +166,7 @@ export default function Tarifs() {
             <h3 className="mb-4 font-heading text-[24px] font-bold text-[#F5F6FA]">
               {t("title")}
             </h3>
-            <p className="mb-7 text-[15px] text-[#9BA1B0]">{t("ctaSub")}</p>
+            <p className="mb-7 text-[15px] text-[#AEB4C2]">{t("ctaSub")}</p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-[12px] bg-gradient-to-br from-[#8FD400] to-[#C6FF00] px-8 py-3.5 text-[15px] font-bold text-[#0A0B10] shadow-[0_4px_24px_rgba(143,212,0,0.4)] transition hover:opacity-90"

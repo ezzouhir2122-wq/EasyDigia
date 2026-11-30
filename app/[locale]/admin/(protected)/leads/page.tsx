@@ -40,7 +40,7 @@ const SECTOR_COLORS: { match: string; color: string }[] = [
   { match: "restau",       color: "bg-orange-500/15 text-orange-300" },
 ];
 function sectorColor(s?: string) {
-  if (!s) return "bg-white/5 text-[#9BA1B0]";
+  if (!s) return "bg-white/5 text-[#AEB4C2]";
   const low = s.toLowerCase();
   return SECTOR_COLORS.find((x) => low.includes(x.match))?.color ?? "bg-white/8 text-[#C6D0E0]";
 }
@@ -68,7 +68,7 @@ const STATUSES = [
   { value: "new",       label: "Nouveau",   color: "bg-blue-500/20 text-blue-400" },
   { value: "contacted", label: "Contacté",  color: "bg-amber-500/20 text-amber-400" },
   { value: "converted", label: "Client",    color: "bg-[#8FD400]/20 text-[#C6FF00]" },
-  { value: "archived",  label: "Archivé",   color: "bg-white/10 text-[#9BA1B0]" },
+  { value: "archived",  label: "Archivé",   color: "bg-white/10 text-[#AEB4C2]" },
 ];
 
 function statusStyle(s?: string) {
@@ -309,20 +309,20 @@ export default function AdminLeads() {
               EasyDigia — Admin
             </div>
             <h1 className="text-[28px] font-bold tracking-tight">Leads & Contacts</h1>
-            <p className="mt-1 text-[14px] text-[#9BA1B0]">
+            <p className="mt-1 text-[14px] text-[#AEB4C2]">
               Visiteurs ayant rempli le formulaire d'audit
             </p>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={() => exportCSV(filtered)}
-              className="rounded-[9px] border border-white/10 px-4 py-2 text-[13px] text-[#9BA1B0] transition hover:border-[#8FD400]/40 hover:text-[#C6FF00]"
+              className="rounded-[9px] border border-white/10 px-4 py-2 text-[13px] text-[#AEB4C2] transition hover:border-[#8FD400]/40 hover:text-[#C6FF00]"
             >
               ↓ Export CSV
             </button>
             <a
               href="/fr/admin/blog"
-              className="rounded-[9px] border border-white/10 px-4 py-2 text-[13px] text-[#9BA1B0] transition hover:border-white/20 hover:text-[#F5F6FA]"
+              className="rounded-[9px] border border-white/10 px-4 py-2 text-[13px] text-[#AEB4C2] transition hover:border-white/20 hover:text-[#F5F6FA]"
             >
               ← Blog
             </a>
@@ -338,7 +338,7 @@ export default function AdminLeads() {
               className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition ${
                 filter === s.value
                   ? "bg-[#8FD400]/15 text-[#C6FF00] ring-1 ring-[#8FD400]/40"
-                  : "border border-white/10 text-[#9BA1B0] hover:border-white/20"
+                  : "border border-white/10 text-[#AEB4C2] hover:border-white/20"
               }`}
             >
               {s.value === "all" ? "Tous" : s.label} ({counts[s.value] ?? 0})
@@ -348,7 +348,7 @@ export default function AdminLeads() {
 
         {/* Catégorie : services vs formation */}
         <div className="mb-5 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">Catégorie</span>
+          <span className="mr-1 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Catégorie</span>
           {([
             { value: "all", label: "Toutes", n: leads.length },
             { value: "services", label: "Services", n: leads.length - formationCount },
@@ -361,7 +361,7 @@ export default function AdminLeads() {
               className={`rounded-full px-3 py-1 text-[12px] font-medium transition ${
                 catFilter === c.value
                   ? "bg-white/10 text-[#F5F6FA] ring-1 ring-white/20"
-                  : "border border-white/10 text-[#9BA1B0] hover:border-white/20"
+                  : "border border-white/10 text-[#AEB4C2] hover:border-white/20"
               }`}
             >
               {c.label} ({c.n})
@@ -372,13 +372,13 @@ export default function AdminLeads() {
         {/* Filtres par activité / niche */}
         {sectorList.length > 0 && (
           <div className="mb-5 flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">Activité</span>
+            <span className="mr-1 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Activité</span>
             <button
               onClick={() => setSectorFilter("all")}
               className={`rounded-full px-3 py-1 text-[12px] font-medium transition ${
                 sectorFilter === "all"
                   ? "bg-white/10 text-[#F5F6FA] ring-1 ring-white/20"
-                  : "border border-white/10 text-[#9BA1B0] hover:border-white/20"
+                  : "border border-white/10 text-[#AEB4C2] hover:border-white/20"
               }`}
             >
               Toutes ({leads.length})
@@ -388,7 +388,7 @@ export default function AdminLeads() {
                 key={sec}
                 onClick={() => setSectorFilter(sec)}
                 className={`rounded-full px-3 py-1 text-[12px] font-semibold transition ${
-                  sectorFilter === sec ? `${sectorColor(sec)} ring-1 ring-white/20` : "border border-white/10 text-[#9BA1B0] hover:border-white/20"
+                  sectorFilter === sec ? `${sectorColor(sec)} ring-1 ring-white/20` : "border border-white/10 text-[#AEB4C2] hover:border-white/20"
                 }`}
               >
                 {sec} ({sectorCounts[sec] ?? 0})
@@ -402,14 +402,14 @@ export default function AdminLeads() {
           {/* Table */}
           <div className="flex-1 overflow-hidden rounded-[18px] border border-white/10 bg-[#12141C]">
             {loading ? (
-              <div className="p-8 text-center text-[14px] text-[#9BA1B0]">Chargement…</div>
+              <div className="p-8 text-center text-[14px] text-[#AEB4C2]">Chargement…</div>
             ) : filtered.length === 0 ? (
-              <div className="p-8 text-center text-[14px] text-[#9BA1B0]">Aucun lead pour ce filtre.</div>
+              <div className="p-8 text-center text-[14px] text-[#AEB4C2]">Aucun lead pour ce filtre.</div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-[13.5px]">
                   <thead>
-                    <tr className="border-b border-white/[0.07] text-left text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">
+                    <tr className="border-b border-white/[0.07] text-left text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">
                       <th className="px-5 py-3.5">Nom</th>
                       <th className="px-4 py-3.5 max-md:hidden">Email</th>
                       <th className="px-4 py-3.5 max-lg:hidden">Société</th>
@@ -433,15 +433,15 @@ export default function AdminLeads() {
                         }`}
                       >
                         <td className="px-5 py-3.5 font-medium text-[#F5F6FA]">{lead.name}</td>
-                        <td className="px-4 py-3.5 text-[#9BA1B0] max-md:hidden">{lead.email || "—"}</td>
-                        <td className="px-4 py-3.5 text-[#9BA1B0] max-lg:hidden">{lead.company ?? "—"}</td>
+                        <td className="px-4 py-3.5 text-[#AEB4C2] max-md:hidden">{lead.email || "—"}</td>
+                        <td className="px-4 py-3.5 text-[#AEB4C2] max-lg:hidden">{lead.company ?? "—"}</td>
                         <td className="px-4 py-3.5 max-sm:hidden">
                           {lead.sector
                             ? <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${sectorColor(lead.sector)}`}>{lead.sector}</span>
-                            : <span className="text-[#9BA1B0]">—</span>}
+                            : <span className="text-[#AEB4C2]">—</span>}
                         </td>
-                        <td className="px-4 py-3.5 text-[#9BA1B0] max-lg:hidden">{lead.city ?? "—"}</td>
-                        <td className="px-4 py-3.5 whitespace-nowrap text-[#9BA1B0] max-md:hidden">
+                        <td className="px-4 py-3.5 text-[#AEB4C2] max-lg:hidden">{lead.city ?? "—"}</td>
+                        <td className="px-4 py-3.5 whitespace-nowrap text-[#AEB4C2] max-md:hidden">
                           {lead.phone ? <a href={`tel:${lead.phone}`} onClick={(e) => e.stopPropagation()} className="hover:text-[#C6FF00]">{lead.phone}</a> : "—"}
                           {waLink(lead) && (
                             <button onClick={(e) => openWhatsApp(lead, e)} title="Envoyer le message WhatsApp" aria-label={`WhatsApp ${lead.name}`} className="ml-2 rounded-full bg-[#25D366]/15 px-2 py-0.5 text-[11px] font-semibold text-[#25D366] hover:bg-[#25D366]/25">
@@ -449,7 +449,7 @@ export default function AdminLeads() {
                             </button>
                           )}
                         </td>
-                        <td className="px-4 py-3.5 text-[#9BA1B0]/70 max-sm:hidden">
+                        <td className="px-4 py-3.5 text-[#AEB4C2]/70 max-sm:hidden">
                           {new Date(lead.created_at).toLocaleDateString("fr-FR")}
                         </td>
                         <td className="px-4 py-3.5">
@@ -484,7 +484,7 @@ export default function AdminLeads() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => { openEdit(selected); setReplyOpen(false); }}
-                    className="rounded-[7px] border border-white/10 px-2.5 py-1 text-[12px] text-[#9BA1B0] transition hover:border-[#8FD400]/40 hover:text-[#C6FF00]"
+                    className="rounded-[7px] border border-white/10 px-2.5 py-1 text-[12px] text-[#AEB4C2] transition hover:border-[#8FD400]/40 hover:text-[#C6FF00]"
                     title="Modifier"
                   >
                     ✏️ Modifier
@@ -498,7 +498,7 @@ export default function AdminLeads() {
                   </button>
                   <button
                     onClick={() => { setSelected(null); setEditOpen(false); setDeleteConfirm(false); }}
-                    className="text-[#9BA1B0] transition hover:text-[#F5F6FA]"
+                    className="text-[#AEB4C2] transition hover:text-[#F5F6FA]"
                   >
                     ✕
                   </button>
@@ -518,7 +518,7 @@ export default function AdminLeads() {
                     </button>
                     <button
                       onClick={() => setDeleteConfirm(false)}
-                      className="rounded-[7px] border border-white/10 px-4 py-1.5 text-[12px] text-[#9BA1B0] transition hover:text-[#F5F6FA]"
+                      className="rounded-[7px] border border-white/10 px-4 py-1.5 text-[12px] text-[#AEB4C2] transition hover:text-[#F5F6FA]"
                     >
                       Annuler
                     </button>
@@ -529,7 +529,7 @@ export default function AdminLeads() {
               {/* Formulaire d'édition */}
               {editOpen && (
                 <div className="mb-4 rounded-[12px] border border-[#8FD400]/20 bg-[#0A0B10] p-4 space-y-2">
-                  <p className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">Modifier le lead</p>
+                  <p className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Modifier le lead</p>
                   {[
                     { key: "name", label: "Nom" },
                     { key: "email", label: "Email" },
@@ -540,7 +540,7 @@ export default function AdminLeads() {
                     { key: "service", label: "Service" },
                   ].map(({ key, label }) => (
                     <div key={key}>
-                      <label className="mb-1 block text-[11px] text-[#9BA1B0]">{label}</label>
+                      <label className="mb-1 block text-[11px] text-[#AEB4C2]">{label}</label>
                       <input
                         value={(editForm as Record<string, string>)[key] ?? ""}
                         onChange={(e) => setEditForm((f) => ({ ...f, [key]: e.target.value }))}
@@ -549,7 +549,7 @@ export default function AdminLeads() {
                     </div>
                   ))}
                   <div>
-                    <label className="mb-1 block text-[11px] text-[#9BA1B0]">Message</label>
+                    <label className="mb-1 block text-[11px] text-[#AEB4C2]">Message</label>
                     <textarea
                       rows={4}
                       value={editForm.message ?? ""}
@@ -567,7 +567,7 @@ export default function AdminLeads() {
                     </button>
                     <button
                       onClick={() => setEditOpen(false)}
-                      className="rounded-[8px] border border-white/10 px-4 py-2 text-[12px] text-[#9BA1B0] transition hover:text-[#F5F6FA]"
+                      className="rounded-[8px] border border-white/10 px-4 py-2 text-[12px] text-[#AEB4C2] transition hover:text-[#F5F6FA]"
                     >
                       Annuler
                     </button>
@@ -583,61 +583,61 @@ export default function AdminLeads() {
               <dl className="mt-4 space-y-2.5 text-[13px]">
                 {selected.company && (
                   <div className="flex justify-between">
-                    <dt className="text-[#9BA1B0]">Société</dt>
+                    <dt className="text-[#AEB4C2]">Société</dt>
                     <dd className="font-medium">{selected.company}</dd>
                   </div>
                 )}
                 {selected.service && (
                   <div className="flex justify-between">
-                    <dt className="text-[#9BA1B0]">Service</dt>
+                    <dt className="text-[#AEB4C2]">Service</dt>
                     <dd className="font-medium">{selected.service}</dd>
                   </div>
                 )}
                 {selected.sector && (
                   <div className="flex items-center justify-between">
-                    <dt className="text-[#9BA1B0]">Activité / Niche</dt>
+                    <dt className="text-[#AEB4C2]">Activité / Niche</dt>
                     <dd><span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${sectorColor(selected.sector)}`}>{selected.sector}</span></dd>
                   </div>
                 )}
                 {selected.city && (
                   <div className="flex justify-between">
-                    <dt className="text-[#9BA1B0]">Ville</dt>
+                    <dt className="text-[#AEB4C2]">Ville</dt>
                     <dd className="font-medium">{selected.city}</dd>
                   </div>
                 )}
                 {selected.phone && (
                   <div className="flex justify-between">
-                    <dt className="text-[#9BA1B0]">Téléphone</dt>
+                    <dt className="text-[#AEB4C2]">Téléphone</dt>
                     <dd className="font-medium"><a href={`tel:${selected.phone}`} className="text-[#8FD400] hover:underline">{selected.phone}</a></dd>
                   </div>
                 )}
                 {selected.phone && (
                   <div className="flex items-center justify-between">
-                    <dt className="text-[#9BA1B0]">WhatsApp</dt>
+                    <dt className="text-[#AEB4C2]">WhatsApp</dt>
                     <dd>
                       {waLink(selected) ? (
                         <button onClick={() => openWhatsApp(selected)} className="rounded-full bg-[#25D366]/15 px-2.5 py-1 text-[11px] font-semibold text-[#25D366] ring-1 ring-[#25D366]/40 hover:bg-[#25D366]/25">
                           Envoyer le message
                         </button>
                       ) : (
-                        <span className="text-[12px] text-[#9BA1B0]">Numéro fixe, pas de WhatsApp</span>
+                        <span className="text-[12px] text-[#AEB4C2]">Numéro fixe, pas de WhatsApp</span>
                       )}
                     </dd>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <dt className="text-[#9BA1B0]">Email envoyé</dt>
+                  <dt className="text-[#AEB4C2]">Email envoyé</dt>
                   <dd className="font-medium">{selected.email_sent_at ? `✅ ${new Date(selected.email_sent_at).toLocaleDateString("fr-FR")}` : "—"}</dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-[#9BA1B0]">Réponse reçue</dt>
+                  <dt className="text-[#AEB4C2]">Réponse reçue</dt>
                   <dd>
                     <button
                       onClick={toggleReplied}
                       className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
                         selected.replied
                           ? "bg-[#8FD400]/20 text-[#C6FF00] ring-1 ring-[#8FD400]/40"
-                          : "border border-white/10 text-[#9BA1B0] hover:border-white/20"
+                          : "border border-white/10 text-[#AEB4C2] hover:border-white/20"
                       }`}
                     >
                       {selected.replied ? "💬 Oui" : "Marquer comme répondu"}
@@ -645,21 +645,21 @@ export default function AdminLeads() {
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#9BA1B0]">Date</dt>
+                  <dt className="text-[#AEB4C2]">Date</dt>
                   <dd>{new Date(selected.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#9BA1B0]">Langue</dt>
+                  <dt className="text-[#AEB4C2]">Langue</dt>
                   <dd className="uppercase">{selected.locale}</dd>
                 </div>
               </dl>
 
-              <div className="mt-4 rounded-[10px] bg-[#0A0B10] p-3.5 text-[13px] leading-relaxed text-[#9BA1B0]">
+              <div className="mt-4 rounded-[10px] bg-[#0A0B10] p-3.5 text-[13px] leading-relaxed text-[#AEB4C2]">
                 {selected.message}
               </div>
 
               <div className="mt-5 rounded-[12px] border border-[#8FD400]/20 bg-[#8FD400]/[0.05] p-4">
-                <p className="text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">Devis</p>
+                <p className="text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Devis</p>
                 <p className="mt-1 text-[13px] text-[#F5F6FA]">Vérifiez le montant, puis validez l&apos;envoi du PDF au client.</p>
                 <button onClick={toggleQuoteRequested} className="mt-2 text-[12px] text-[#8FD400] hover:underline">
                   {selected.quote_requested ? "✓ Devis demandé" : "Marquer comme devis demandé"}
@@ -690,10 +690,10 @@ export default function AdminLeads() {
               {quoteOpen && quoteDraft && (
                 <div id="quote-editor" className="mt-4 rounded-[12px] border border-white/10 bg-[#0A0B10] p-4">
                   <div className="mb-3 flex items-center justify-between">
-                    <p className="text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">Prévisualisation et modification</p>
-                    <button onClick={() => setQuoteOpen(false)} className="text-[12px] text-[#9BA1B0] hover:text-white">Fermer</button>
+                    <p className="text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Prévisualisation et modification</p>
+                    <button onClick={() => setQuoteOpen(false)} className="text-[12px] text-[#AEB4C2] hover:text-white">Fermer</button>
                   </div>
-                  <label className="mb-2 block text-[11px] text-[#9BA1B0]">Objet</label>
+                  <label className="mb-2 block text-[11px] text-[#AEB4C2]">Objet</label>
                   <textarea rows={2} value={quoteDraft.subject} onChange={(e) => setQuoteDraft({ ...quoteDraft, subject: e.target.value })} className="mb-3 w-full rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[13px] text-[#F5F6FA]" />
                   {quoteDraft.items.map((item, index) => (
                     <div key={index} className="mb-3 rounded-[8px] border border-white/10 p-3">
@@ -701,19 +701,19 @@ export default function AdminLeads() {
                         <input value={item.title} onChange={(e) => { const items = [...quoteDraft.items]; items[index] = { ...item, title: e.target.value }; setQuoteDraft({ ...quoteDraft, items }); }} className="rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[12px] text-white" />
                         <input type="number" value={item.amount} onChange={(e) => { const items = [...quoteDraft.items]; items[index] = { ...item, amount: Number(e.target.value) }; setQuoteDraft({ ...quoteDraft, items }); }} className="rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[12px] text-white" />
                       </div>
-                      <textarea rows={2} value={item.description} onChange={(e) => { const items = [...quoteDraft.items]; items[index] = { ...item, description: e.target.value }; setQuoteDraft({ ...quoteDraft, items }); }} className="mt-2 w-full rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[12px] text-[#9BA1B0]" />
+                      <textarea rows={2} value={item.description} onChange={(e) => { const items = [...quoteDraft.items]; items[index] = { ...item, description: e.target.value }; setQuoteDraft({ ...quoteDraft, items }); }} className="mt-2 w-full rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[12px] text-[#AEB4C2]" />
                     </div>
                   ))}
                   <div className="mb-3 flex items-center justify-between border-t border-white/10 pt-3 text-[13px] font-semibold"><span>Total proposé</span><span className="text-[#C6FF00]">{new Intl.NumberFormat("fr-FR").format(quoteTotal)} MAD</span></div>
-                  <label className="mb-2 block text-[11px] text-[#9BA1B0]">Conditions</label>
-                  <textarea rows={3} value={`${quoteDraft.paymentTerms}\n${quoteDraft.notes}`} onChange={(e) => { const [paymentTerms, ...notes] = e.target.value.split("\n"); setQuoteDraft({ ...quoteDraft, paymentTerms, notes: notes.join("\n") }); }} className="w-full rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[12px] text-[#9BA1B0]" />
-                  <p className="mt-2 text-[11px] text-[#9BA1B0]">Modifiez les champs ci-dessus, puis cliquez sur « Envoyer » pour transmettre le PDF mis à jour.</p>
+                  <label className="mb-2 block text-[11px] text-[#AEB4C2]">Conditions</label>
+                  <textarea rows={3} value={`${quoteDraft.paymentTerms}\n${quoteDraft.notes}`} onChange={(e) => { const [paymentTerms, ...notes] = e.target.value.split("\n"); setQuoteDraft({ ...quoteDraft, paymentTerms, notes: notes.join("\n") }); }} className="w-full rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[12px] text-[#AEB4C2]" />
+                  <p className="mt-2 text-[11px] text-[#AEB4C2]">Modifiez les champs ci-dessus, puis cliquez sur « Envoyer » pour transmettre le PDF mis à jour.</p>
                 </div>
               )}
 
               {/* Changer le statut */}
               <div className="mt-5">
-                <p className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">Statut</p>
+                <p className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Statut</p>
                 <div className="flex flex-wrap gap-2">
                   {STATUSES.map((s) => (
                     <button
@@ -722,7 +722,7 @@ export default function AdminLeads() {
                       className={`rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
                         (selected.status ?? "new") === s.value
                           ? s.color + " ring-1 ring-white/20"
-                          : "border border-white/10 text-[#9BA1B0] hover:border-white/20"
+                          : "border border-white/10 text-[#AEB4C2] hover:border-white/20"
                       }`}
                     >
                       {s.label}
@@ -734,21 +734,21 @@ export default function AdminLeads() {
               {/* Formulaire de réponse */}
               {replyOpen && selected ? (
                 <div className="mt-5 rounded-[12px] border border-[#8FD400]/20 bg-[#0A0B10] p-4">
-                  <p className="mb-3 text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">
+                  <p className="mb-3 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">
                     Répondre à {selected.email}
                   </p>
                   <input
                     value={replySubject}
                     onChange={(e) => setReplySubject(e.target.value)}
                     placeholder="Objet"
-                    className="mb-2 w-full rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[13px] text-[#F5F6FA] placeholder-[#9BA1B0]/40 outline-none focus:border-[#8FD400]/40"
+                    className="mb-2 w-full rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[13px] text-[#F5F6FA] placeholder-[#AEB4C2]/40 outline-none focus:border-[#8FD400]/40"
                   />
                   <textarea
                     value={replyMessage}
                     onChange={(e) => setReplyMessage(e.target.value)}
                     rows={6}
                     placeholder="Votre message…"
-                    className="w-full rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[13px] leading-relaxed text-[#F5F6FA] placeholder-[#9BA1B0]/40 outline-none focus:border-[#8FD400]/40"
+                    className="w-full rounded-[8px] border border-white/10 bg-[#12141C] px-3 py-2 text-[13px] leading-relaxed text-[#F5F6FA] placeholder-[#AEB4C2]/40 outline-none focus:border-[#8FD400]/40"
                   />
                   {replyStatus === "ok" && (
                     <p className="mt-2 text-[12px] text-[#8FD400]">✅ Email envoyé avec succès !</p>
@@ -766,7 +766,7 @@ export default function AdminLeads() {
                     </button>
                     <button
                       onClick={() => setReplyOpen(false)}
-                      className="rounded-[8px] border border-white/10 px-4 py-2 text-[12px] text-[#9BA1B0] transition hover:text-[#F5F6FA]"
+                      className="rounded-[8px] border border-white/10 px-4 py-2 text-[12px] text-[#AEB4C2] transition hover:text-[#F5F6FA]"
                     >
                       Annuler
                     </button>

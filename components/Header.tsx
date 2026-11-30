@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -63,17 +64,19 @@ export function Header() {
   );
 
   // All links for mobile drawer
+  // Conversion paths first, secondary content after the separator
   const allMobileLinks = [
-    { href: "/",             label: t("home") },
     { href: "/services",     label: t("services") },
+    { href: "/realisations", label: t("realisations") },
+    { href: "/contact",      label: t("cta"), cta: true },
     { href: "/tarifs",       label: t("tarifs") },
     { href: "/formations",   label: t("formations") },
-    { href: "/realisations", label: t("realisations") },
     { href: "/temoignages",  label: t("temoignages") },
     { href: "/about",        label: t("about") },
     { href: "/blog",         label: t("blog") },
     { href: "/faq",          label: t("faq") },
     { href: "/contact",      label: t("contact") },
+    { href: "/",             label: t("home") },
     { href: "/admin",        label: t("admin") },
   ];
 
@@ -126,7 +129,7 @@ export function Header() {
                   {SERVICES_DROPDOWN.map((item) => (
                     <li key={item.href}>
                       <Link href={item.href} className="flex items-center gap-3 rounded-[8px] px-3 py-2.5 text-[13.5px] font-semibold text-[#C8CDD8] transition hover:bg-white/[0.06] hover:text-white">
-                        <span className="text-[15px]">{item.icon}</span>
+                        <span className="text-[15px] text-brand"><Icon name={item.icon} /></span>
                         {t(item.labelKey)}
                       </Link>
                     </li>
@@ -215,15 +218,17 @@ export function Header() {
           <ul className="flex flex-col gap-1">
             {allMobileLinks.map((l, i) => {
               // Separator before Blog
-              const showSeparator = i === 6;
+              const showSeparator = i === 7;
               return (
-                <li key={l.href}>
+                <li key={l.label}>
                   {showSeparator && (
                     <div className="my-2 h-px bg-white/[0.06]" />
                   )}
                   <Link
                     href={l.href}
-                    className="flex items-center rounded-lg px-3 py-3 text-[15px] font-medium text-muted transition hover:bg-white/[0.04] hover:text-ink"
+                    className={"cta" in l
+                      ? "my-1 flex items-center justify-center rounded-lg bg-gradient-to-br from-brand to-brand-deep px-3 py-3 text-[15px] font-semibold text-white"
+                      : "flex items-center rounded-lg px-3 py-3 text-[15px] font-medium text-muted transition hover:bg-white/[0.04] hover:text-ink"}
                   >
                     {l.label}
                   </Link>
@@ -233,12 +238,6 @@ export function Header() {
           </ul>
           <div className="mt-4 flex items-center gap-3">
             <LangSwitcher />
-            <Link
-              href="/contact"
-              className="flex-1 rounded-lg bg-gradient-to-br from-brand to-brand-deep px-5 py-2.5 text-center text-[14px] font-semibold text-white shadow-[0_4px_20px_rgba(143,212,0,0.35)] transition hover:opacity-90"
-            >
-              {t("cta")}
-            </Link>
           </div>
         </nav>
       )}

@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -166,7 +167,7 @@ function GeoPage({
       <section className="relative z-10 mx-auto max-w-[1100px] px-[6vw] pb-16 pt-10">
         <div className="max-w-[720px]">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-[13px] font-semibold text-brand">
-            <span>{sector.icon}</span>
+            <span><Icon name={sector.icon} /></span>
             {sector.labelFull} — {city.label}
           </div>
 
@@ -235,7 +236,7 @@ function GeoPage({
               className="rounded-[16px] border border-white/[0.07] bg-white/[0.03] p-6 transition hover:border-brand/30 hover:bg-white/[0.05]"
             >
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-[10px] bg-brand/15 text-[20px]">
-                {b.icon}
+                <Icon name={b.icon} />
               </div>
               <h4 className="mb-2 font-semibold text-ink">{b.title}</h4>
               <p className="text-[14px] leading-relaxed text-muted">{b.desc}</p>
@@ -345,7 +346,7 @@ function GeoPage({
                   href={`/solutions/${s.slug}-pour-${sector.slug}-a-${city.slug}` as "/"}
                   className="rounded-[8px] border border-white/[0.07] bg-white/[0.02] px-3 py-2 text-[13px] text-muted transition hover:border-brand/40 hover:text-ink"
                 >
-                  <span className="mr-1">{s.icon}</span>
+                  <span className="mr-1"><Icon name={s.icon} /></span>
                   {s.label}
                 </Link>
               ))}
@@ -357,7 +358,7 @@ function GeoPage({
       {/* CTA Final */}
       <section className="relative z-10 mx-auto max-w-[1100px] px-[6vw] pb-24">
         <div className="rounded-[24px] border border-brand/20 bg-gradient-to-br from-brand/10 to-transparent p-10 text-center">
-          <div className="mb-4 text-[40px]">{sector.icon}</div>
+          <div className="mb-4 text-[40px]"><Icon name={sector.icon} /></div>
           <h2 className="mb-4 text-[28px] font-bold tracking-tight text-ink">
             Prêt à démarrer votre projet à {city.label} ?
           </h2>
@@ -415,7 +416,7 @@ export default async function PseoPage({ params }: Props) {
       <section className="relative z-10 mx-auto max-w-[1100px] px-[6vw] pb-16 pt-10">
         <div className="max-w-[720px]">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-[13px] font-semibold text-brand">
-            <span>{sector.icon}</span>
+            <span><Icon name={sector.icon} /></span>
             {sector.labelFull}
           </div>
 
@@ -482,7 +483,7 @@ export default async function PseoPage({ params }: Props) {
               className="rounded-[16px] border border-white/[0.07] bg-white/[0.03] p-6 transition hover:border-brand/30 hover:bg-white/[0.05]"
             >
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-[10px] bg-brand/15 text-[20px]">
-                {b.icon}
+                <Icon name={b.icon} />
               </div>
               <h4 className="mb-2 font-semibold text-ink">{b.title}</h4>
               <p className="text-[14px] leading-relaxed text-muted">{b.desc}</p>
@@ -557,7 +558,7 @@ export default async function PseoPage({ params }: Props) {
               href={`/solutions/${s.slug}-pour-${sector.slug}` as "/"}
               className="flex items-center gap-3 rounded-[12px] border border-white/[0.07] bg-white/[0.02] px-4 py-3.5 text-[14px] font-medium text-muted transition hover:border-brand/40 hover:text-ink"
             >
-              <span className="text-[18px]">{s.icon}</span>
+              <span className="text-[18px]"><Icon name={s.icon} /></span>
               {s.label}
             </Link>
           ))}
@@ -579,7 +580,7 @@ export default async function PseoPage({ params }: Props) {
               href={`/solutions/${service.slug}-pour-${sec.slug}` as "/"}
               className="flex items-center gap-3 rounded-[12px] border border-white/[0.07] bg-white/[0.02] px-4 py-3.5 text-[14px] font-medium text-muted transition hover:border-brand/40 hover:text-ink"
             >
-              <span className="text-[18px]">{sec.icon}</span>
+              <span className="text-[18px]"><Icon name={sec.icon} /></span>
               {sec.labelFull}
             </Link>
           ))}
@@ -589,7 +590,7 @@ export default async function PseoPage({ params }: Props) {
       {/* CTA Final */}
       <section className="relative z-10 mx-auto max-w-[1100px] px-[6vw] pb-24">
         <div className="rounded-[24px] border border-brand/20 bg-gradient-to-br from-brand/10 to-transparent p-10 text-center">
-          <div className="mb-4 text-[40px]">{sector.icon}</div>
+          <div className="mb-4 text-[40px]"><Icon name={sector.icon} /></div>
           <h2 className="mb-4 text-[28px] font-bold tracking-tight text-ink">
             Prêt à automatiser votre {sector.label.replace("s", "").toLowerCase()} ?
           </h2>

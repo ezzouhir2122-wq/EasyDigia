@@ -84,7 +84,7 @@ export default function AdminFactures() {
               EasyDigia — Admin
             </div>
             <h1 className="text-[28px] font-bold tracking-tight">Factures & Devis</h1>
-            <p className="mt-1 text-[14px] text-[#9BA1B0]">
+            <p className="mt-1 text-[14px] text-[#AEB4C2]">
               Devis envoyés aux clients ({sent.length})
               {pending.length > 0 && ` · ${pending.length} en attente d'envoi`}
             </p>
@@ -92,7 +92,7 @@ export default function AdminFactures() {
           <button
             onClick={() => exportCSV(sent)}
             disabled={sent.length === 0}
-            className="rounded-[9px] border border-white/10 px-4 py-2 text-[13px] text-[#9BA1B0] transition hover:border-[#8FD400]/40 hover:text-[#C6FF00] disabled:opacity-40"
+            className="rounded-[9px] border border-white/10 px-4 py-2 text-[13px] text-[#AEB4C2] transition hover:border-[#8FD400]/40 hover:text-[#C6FF00] disabled:opacity-40"
           >
             ↓ Export CSV
           </button>
@@ -115,7 +115,7 @@ export default function AdminFactures() {
                 {pending.map((l) => (
                   <tr key={l.id} className="border-b border-white/[0.04] last:border-0">
                     <td className="px-5 py-3.5 font-medium">{l.name}</td>
-                    <td className="px-4 py-3.5 text-[#9BA1B0] max-sm:hidden">{l.company ?? "—"}</td>
+                    <td className="px-4 py-3.5 text-[#AEB4C2] max-sm:hidden">{l.company ?? "—"}</td>
                     <td className="px-4 py-3.5">
                       <span className="rounded-full bg-amber-500/20 px-2.5 py-1 text-[11px] font-semibold text-amber-400">
                         À envoyer
@@ -136,16 +136,16 @@ export default function AdminFactures() {
         {/* Devis envoyés */}
         <div className="overflow-hidden rounded-[18px] border border-white/10 bg-[#12141C]">
           {loading ? (
-            <div className="p-8 text-center text-[14px] text-[#9BA1B0]">Chargement…</div>
+            <div className="p-8 text-center text-[14px] text-[#AEB4C2]">Chargement…</div>
           ) : sent.length === 0 ? (
-            <div className="p-8 text-center text-[14px] text-[#9BA1B0]">
+            <div className="p-8 text-center text-[14px] text-[#AEB4C2]">
               Aucun devis envoyé pour l&apos;instant. Envoyez un devis depuis la page Leads.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-white/[0.07] text-left text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">
+                  <tr className="border-b border-white/[0.07] text-left text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">
                     <th className="px-5 py-3.5">N° Devis</th>
                     <th className="px-4 py-3.5">Client</th>
                     <th className="px-4 py-3.5 max-md:hidden">Société</th>
@@ -163,8 +163,8 @@ export default function AdminFactures() {
                           {l.email}
                         </a>
                       </td>
-                      <td className="px-4 py-3.5 text-[#9BA1B0] max-md:hidden">{l.company ?? "—"}</td>
-                      <td className="px-4 py-3.5 text-[#9BA1B0]/80 max-sm:hidden">
+                      <td className="px-4 py-3.5 text-[#AEB4C2] max-md:hidden">{l.company ?? "—"}</td>
+                      <td className="px-4 py-3.5 text-[#AEB4C2]/80 max-sm:hidden">
                         {new Date(l.quote_sent_at!).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
                       </td>
                       <td className="px-4 py-3.5">

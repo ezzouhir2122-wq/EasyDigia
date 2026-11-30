@@ -51,7 +51,7 @@ function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
-        <label className="text-[12.5px] font-medium text-[#9BA1B0]">Email</label>
+        <label className="text-[12.5px] font-medium text-[#AEB4C2]">Email</label>
         <input
           type="email"
           value={email}
@@ -63,7 +63,7 @@ function LoginForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label className="text-[12.5px] font-medium text-[#9BA1B0]">Mot de passe</label>
+        <label className="text-[12.5px] font-medium text-[#AEB4C2]">Mot de passe</label>
         <input
           type="password"
           value={password}
@@ -71,7 +71,7 @@ function LoginForm() {
           required
           autoComplete="current-password"
           placeholder="••••••••"
-          className="rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#9BA1B0]/40 outline-none transition focus:border-[#8FD400]/60"
+          className="rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#AEB4C2]/40 outline-none transition focus:border-[#8FD400]/60"
         />
       </div>
 
@@ -112,7 +112,7 @@ export default function AdminLoginPage() {
             <LoginForm />
           </Suspense>
         </div>
-        <p className="mt-6 text-center text-[12px] text-[#9BA1B0]/50">
+        <p className="mt-6 text-center text-[12px] text-[#AEB4C2]/50">
           Accès réservé aux administrateurs EasyDigia
         </p>
       </div>

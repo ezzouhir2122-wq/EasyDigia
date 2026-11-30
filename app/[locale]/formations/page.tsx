@@ -15,7 +15,7 @@ export default function Formations() {
         <h1 className="font-heading text-[clamp(32px,5vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-[#F5F6FA]">
           {t("title")}
         </h1>
-        <p className="mx-auto mt-5 max-w-[600px] text-[17px] leading-[1.65] text-[#9BA1B0]">
+        <p className="mx-auto mt-5 max-w-[600px] text-[17px] leading-[1.65] text-[#AEB4C2]">
           {t("sub")}
         </p>
       </section>
@@ -37,7 +37,7 @@ export default function Formations() {
                 aria-label={item.title}
               />
               <h2 className="mt-5 font-heading text-[20px] font-bold text-[#F5F6FA]">{item.title}</h2>
-              <p className="mt-2 mb-6 text-[14.5px] leading-[1.65] text-[#9BA1B0]">{item.desc}</p>
+              <p className="mt-2 mb-6 text-[14.5px] leading-[1.65] text-[#AEB4C2]">{item.desc}</p>
               <Link
                 href="/contact"
                 className="mt-auto flex w-full items-center justify-center rounded-[12px] bg-gradient-to-br from-[#8FD400] to-[#C6FF00] px-6 py-3.5 text-[14px] font-bold text-[#0A0B10] shadow-[0_4px_20px_rgba(143,212,0,0.35)] transition hover:opacity-90"
@@ -47,7 +47,7 @@ export default function Formations() {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-center text-[13px] text-[#9BA1B0]/60">{t("ctaSub")}</p>
+        <p className="mt-6 text-center text-[13px] text-[#AEB4C2]/60">{t("ctaSub")}</p>
       </section>
 
       <section id="telecharger" className="mx-auto max-w-[720px] px-[6vw] pb-24">
@@ -58,7 +58,7 @@ export default function Formations() {
           <h2 className="text-center font-heading text-[clamp(22px,3vw,30px)] font-bold text-[#F5F6FA]">
             {t("download.title")}
           </h2>
-          <p className="mx-auto mt-3 mb-7 max-w-[520px] text-center text-[14.5px] leading-[1.65] text-[#9BA1B0]">
+          <p className="mx-auto mt-3 mb-7 max-w-[520px] text-center text-[14.5px] leading-[1.65] text-[#AEB4C2]">
             {t("download.sub")}
           </p>
           <FormationDownloadForm />

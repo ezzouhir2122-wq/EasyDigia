@@ -10,7 +10,8 @@ type Props = {
 };
 
 export function AnimatedCounter({ to, suffix = "", prefix = "", duration = 1600 }: Props) {
-  const [count, setCount] = useState(0);
+  // Start at the real value so SSR, crawlers and screenshots never show 0
+  const [count, setCount] = useState(to);
   const spanRef = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 

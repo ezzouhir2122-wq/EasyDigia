@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import { Link } from "@/i18n/navigation";
 
 export function GuideCTA() {
@@ -7,7 +8,7 @@ export function GuideCTA() {
         <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-[540px]">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand">
-              📥 Guide gratuit
+              <Icon name="📥" /> Guide gratuit
             </div>
             <h2 className="mb-2 text-[22px] font-bold tracking-tight text-ink">
               Téléchargez notre guide IA pour entreprises

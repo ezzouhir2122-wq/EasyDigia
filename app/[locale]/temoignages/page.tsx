@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -41,7 +42,7 @@ export default function Temoignages() {
         <h1 className="font-heading text-[clamp(32px,5vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-[#F5F6FA]">
           Des résultats réels, des clients satisfaits
         </h1>
-        <p className="mx-auto mt-5 max-w-[580px] text-[17px] leading-[1.65] text-[#9BA1B0]">
+        <p className="mx-auto mt-5 max-w-[580px] text-[17px] leading-[1.65] text-[#AEB4C2]">
           50+ projets livrés au Maroc. Voici ce que nos clients disent de leur transformation digitale.
         </p>
       </section>
@@ -56,7 +57,7 @@ export default function Temoignages() {
           ].map((s) => (
             <div key={s.label} className="py-8 text-center">
               <p className="font-heading text-[42px] font-bold leading-none text-[#C6FF00]">{s.value}</p>
-              <p className="mt-2 text-[12px] uppercase tracking-[0.08em] text-[#9BA1B0]/70">{s.label}</p>
+              <p className="mt-2 text-[12px] uppercase tracking-[0.08em] text-[#AEB4C2]/70">{s.label}</p>
             </div>
           ))}
         </div>
@@ -66,7 +67,7 @@ export default function Temoignages() {
       <section className="mx-auto max-w-[1100px] px-[6vw] py-20">
         <div className="mb-8 flex items-center gap-3">
           <div className="h-px flex-1 bg-white/[0.06]" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#9BA1B0]/60">Témoignages</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#AEB4C2]/60">Témoignages</span>
           <div className="h-px flex-1 bg-white/[0.06]" />
         </div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -81,7 +82,7 @@ export default function Temoignages() {
                 </div>
                 <div>
                   <p className="text-[13.5px] font-semibold text-[#F5F6FA]">{item.name}</p>
-                  <p className="text-[11px] text-[#9BA1B0]">{item.role} · {item.company} — {item.city}</p>
+                  <p className="text-[11px] text-[#AEB4C2]">{item.role} · {item.company} — {item.city}</p>
                 </div>
               </div>
             </div>
@@ -94,7 +95,7 @@ export default function Temoignages() {
         <div className="mx-auto max-w-[1100px] px-[6vw] py-20">
           <div className="mb-8 flex items-center gap-3">
             <div className="h-px flex-1 bg-white/[0.06]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#9BA1B0]/60">Cas clients détaillés</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#AEB4C2]/60">Cas clients détaillés</span>
             <div className="h-px flex-1 bg-white/[0.06]" />
           </div>
           <div className="grid gap-5 md:grid-cols-2">
@@ -103,19 +104,19 @@ export default function Temoignages() {
                 <div className="h-[2px] w-full bg-gradient-to-r from-[#8FD400] to-[#C6FF00] opacity-60" />
                 <div className="p-7">
                   <div className="mb-3 flex items-center gap-2">
-                    <span className="text-xl">{c.icon}</span>
+                    <span className="text-xl"><Icon name={c.icon} /></span>
                     <span className="rounded-full border border-[#8FD400]/25 bg-[#8FD400]/[0.07] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#C6FF00]">{c.tag}</span>
-                    <span className="text-[12px] text-[#9BA1B0]">{c.sector} · {c.location}</span>
+                    <span className="text-[12px] text-[#AEB4C2]">{c.sector} · {c.location}</span>
                   </div>
                   <h3 className="mb-4 font-heading text-[16px] font-bold leading-[1.3] text-[#F5F6FA]">{c.title}</h3>
                   <div className="flex gap-3">
                     <div className="flex-1 rounded-[10px] border border-[#8FD400]/20 bg-[#8FD400]/[0.04] px-3 py-2.5 text-center">
                       <p className="font-heading text-[18px] font-bold text-[#C6FF00]">{c.result1.value}</p>
-                      <p className="text-[11px] text-[#9BA1B0]">{c.result1.label}</p>
+                      <p className="text-[11px] text-[#AEB4C2]">{c.result1.label}</p>
                     </div>
                     <div className="flex-1 rounded-[10px] border border-[#8FD400]/20 bg-[#8FD400]/[0.04] px-3 py-2.5 text-center">
                       <p className="font-heading text-[18px] font-bold text-[#C6FF00]">{c.result2.value}</p>
-                      <p className="text-[11px] text-[#9BA1B0]">{c.result2.label}</p>
+                      <p className="text-[11px] text-[#AEB4C2]">{c.result2.label}</p>
                     </div>
                   </div>
                 </div>

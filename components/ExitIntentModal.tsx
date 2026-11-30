@@ -49,7 +49,7 @@ export function ExitIntentModal() {
         <div className="px-8 pb-8 pt-7">
           <button
             onClick={() => setVisible(false)}
-            className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full text-[#9BA1B0] transition hover:bg-white/10 hover:text-white"
+            className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full text-[#AEB4C2] transition hover:bg-white/10 hover:text-white"
             aria-label="Fermer"
           >
             ✕
@@ -61,7 +61,7 @@ export function ExitIntentModal() {
           <h2 className="mb-3 font-heading text-[24px] font-bold leading-[1.1] text-[#F5F6FA]">
             Obtenez votre audit gratuit
           </h2>
-          <p className="mb-6 text-[15px] leading-[1.65] text-[#9BA1B0]">
+          <p className="mb-6 text-[15px] leading-[1.65] text-[#AEB4C2]">
             30 minutes pour identifier les tâches automatisables dans votre entreprise et estimer votre gain de temps — sans engagement.
           </p>
 
@@ -75,7 +75,7 @@ export function ExitIntentModal() {
             </a>
             <button
               onClick={() => setVisible(false)}
-              className="text-[13px] text-[#9BA1B0] transition hover:text-[#F5F6FA]"
+              className="text-[13px] text-[#AEB4C2] transition hover:text-[#F5F6FA]"
             >
               Non merci, je continue ma visite
             </button>
