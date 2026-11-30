@@ -8,13 +8,13 @@ import { usePathname } from "@/i18n/navigation";
 import { LangSwitcher } from "./LangSwitcher";
 import { Logo } from "./Logo";
 import type { User } from "@supabase/supabase-js";
+import { ArrowUpRight } from "lucide-react";
 
 // Desktop dropdown items under "Services"
 const SERVICES_DROPDOWN = [
   { href: "/services",     icon: "⚙️",  labelKey: "services" },
   { href: "/tarifs",       icon: "💰",  labelKey: "tarifs" },
   { href: "/formations",   icon: "🎓",  labelKey: "formations" },
-  { href: "/realisations", icon: "🏆",  labelKey: "realisations" },
   { href: "/temoignages",  icon: "💬",  labelKey: "temoignages" },
 ] as const;
 
@@ -59,9 +59,16 @@ export function Header() {
   }
 
   // Detect if current path is in the services group
-  const inServicesGroup = ["/services", "/tarifs", "/formations", "/realisations", "/temoignages", "/about"].some(
+  const inServicesGroup = ["/services", "/tarifs", "/formations", "/temoignages"].some(
     (p) => pathname === p || pathname.startsWith(p + "/")
   );
+
+  const isActive = (p: string) => (p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(p + "/"));
+  // White links; the active one is lime with a lime underline (mockup)
+  const navCls = (active: boolean) =>
+    `relative py-1.5 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-[2px] after:rounded-full after:bg-brand-bright after:transition-transform ${
+      active ? "text-ink after:scale-x-100" : "text-ink/85 hover:text-ink after:scale-x-0 hover:after:scale-x-100"
+    }`;
 
   // All links for mobile drawer
   // Conversion paths first, secondary content after the separator
@@ -77,36 +84,29 @@ export function Header() {
     { href: "/faq",          label: t("faq") },
     { href: "/contact",      label: t("contact") },
     { href: "/",             label: t("home") },
-    { href: "/admin",        label: t("admin") },
   ];
+  if (user) allMobileLinks.push({ href: "/admin", label: t("admin") });
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-base/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1440px] items-center gap-6 px-[6vw] py-4">
+    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-base/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1440px] items-center gap-6 px-[6vw] py-3">
 
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center" aria-label="EasyDigia — accueil">
-          <Logo className="h-16" />
+          <Logo className="h-14" />
         </Link>
 
-        {/* Nav desktop */}
-        <nav className="mx-auto hidden items-center gap-8 lg:flex">
-
-          {/* Accueil */}
-          <Link href="/" className="nav-link text-[#8FD400] hover:text-[#C6FF00]">
+        {/* Nav desktop — conversion paths first; Blog/FAQ live in the footer */}
+        <nav className="mx-auto hidden items-center gap-9 lg:flex">
+          <Link href="/" className={navCls(isActive("/"))} aria-current={isActive("/") ? "page" : undefined}>
             {t("home")}
-          </Link>
-
-          {/* À propos */}
-          <Link href="/about" className="nav-link text-[#8FD400] hover:text-[#C6FF00]">
-            {t("about")}
           </Link>
 
           {/* Services dropdown */}
           <div ref={dropdownRef} className="relative" onMouseEnter={openDropdown} onMouseLeave={scheduleClose}>
             <button
               onClick={() => setDropdownOpen((o) => !o)}
-              className={`nav-link flex items-center gap-1.5 text-[#8FD400] hover:text-[#C6FF00] ${inServicesGroup ? "text-[#C6FF00]" : ""}`}
+              className={`${navCls(inServicesGroup)} flex items-center gap-1.5`}
               aria-haspopup="true"
               aria-expanded={dropdownOpen}
             >
@@ -139,28 +139,20 @@ export function Header() {
             )}
           </div>
 
-          {/* Blog */}
-          <Link href="/blog" className="nav-link text-[#8FD400] hover:text-[#C6FF00]">
-            {t("blog")}
+          <Link href="/realisations" className={navCls(isActive("/realisations"))} aria-current={isActive("/realisations") ? "page" : undefined}>
+            {t("realisations")}
           </Link>
-
-          {/* FAQ */}
-          <Link href="/faq" className="nav-link text-[#8FD400] hover:text-[#C6FF00]">
-            {t("faq")}
+          <Link href="/about" className={navCls(isActive("/about"))} aria-current={isActive("/about") ? "page" : undefined}>
+            {t("about")}
           </Link>
-
-          {/* Contact */}
-          <Link href="/contact" className="nav-link text-[#8FD400] hover:text-[#C6FF00]">
+          <Link href="/contact" className={navCls(isActive("/contact"))} aria-current={isActive("/contact") ? "page" : undefined}>
             {t("contact")}
           </Link>
-
-          {/* Admin */}
-          <Link
-            href="/admin"
-            className="rounded-lg border border-[#8FD400]/40 px-3.5 py-1.5 text-[14px] font-semibold text-[#8FD400] transition hover:bg-[#8FD400]/10 hover:text-[#C6FF00]"
-          >
-            {t("admin")}
-          </Link>
+          {user && (
+            <Link href="/admin" className={navCls(isActive("/admin"))}>
+              {t("admin")}
+            </Link>
+          )}
         </nav>
 
         {/* Hamburger — mobile only */}
@@ -185,29 +177,21 @@ export function Header() {
         <div className="hidden shrink-0 items-center gap-2 lg:flex lg:ms-0">
           <LangSwitcher />
 
-          {user ? (
+          {user && (
             <button
               onClick={handleLogout}
               className="rounded-lg border border-white/10 px-4 py-2.5 text-[13.5px] font-medium text-muted transition hover:border-red-500/40 hover:text-red-400"
             >
               Déconnexion
             </button>
-          ) : (
-            <>
-              <Link
-                href="/auth"
-                className="rounded-lg border border-white/10 px-4 py-2.5 text-[13.5px] font-medium text-muted transition hover:border-brand/40 hover:text-ink"
-              >
-                S&apos;inscrire
-              </Link>
-              <Link
-                href="/contact"
-                className="hidden rounded-lg bg-gradient-to-br from-brand to-brand-deep px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_4px_20px_rgba(143,212,0,0.35)] transition hover:opacity-90 sm:inline-block"
-              >
-                {t("cta")}
-              </Link>
-            </>
           )}
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2.5 rounded-xl bg-brand-bright px-6 py-3 text-[15px] font-bold text-base shadow-[0_0_24px_rgba(198,255,0,0.3)] transition hover:bg-brand"
+          >
+            {t("cta")}
+            <ArrowUpRight aria-hidden className="h-4 w-4 rtl:-scale-x-100" />
+          </Link>
         </div>
       </div>
 
@@ -227,7 +211,7 @@ export function Header() {
                   <Link
                     href={l.href}
                     className={"cta" in l
-                      ? "my-1 flex items-center justify-center rounded-lg bg-gradient-to-br from-brand to-brand-deep px-3 py-3 text-[15px] font-semibold text-white"
+                      ? "my-1 flex items-center justify-center rounded-xl bg-brand-bright px-3 py-3 text-[15px] font-bold text-base"
                       : "flex items-center rounded-lg px-3 py-3 text-[15px] font-medium text-muted transition hover:bg-white/[0.04] hover:text-ink"}
                   >
                     {l.label}
