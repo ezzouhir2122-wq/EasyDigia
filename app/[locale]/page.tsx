@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { Hero } from "@/components/Hero";
@@ -62,14 +63,14 @@ export default function Home() {
       {/* Clients strip */}
       <section className="border-y border-white/[0.05] bg-[#0D0F17]/60 py-6">
         <div className="mx-auto max-w-[1200px] px-[6vw]">
-          <p className="mb-5 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-[#9BA1B0]/60">
+          <p className="mb-5 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-[#AEB4C2]/60">
             {t("clientsKicker")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {sectors.map((sector) => (
               <span
                 key={sector}
-                className="rounded-[8px] border border-white/[0.07] bg-white/[0.03] px-4 py-2 text-[13px] font-medium text-[#9BA1B0]"
+                className="rounded-[8px] border border-white/[0.07] bg-white/[0.03] px-4 py-2 text-[13px] font-medium text-[#AEB4C2]"
               >
                 {sector}
               </span>
@@ -94,7 +95,7 @@ export default function Home() {
               <span className="font-heading text-[clamp(36px,5vw,52px)] font-bold leading-none text-[#C6FF00]">
                 <AnimatedCounter to={stat.to} suffix={stat.suffix} />
               </span>
-              <span className="text-[12px] uppercase tracking-[0.08em] text-[#9BA1B0]/70">
+              <span className="text-[12px] uppercase tracking-[0.08em] text-[#AEB4C2]/70">
                 {stat.label}
               </span>
             </div>
@@ -138,12 +139,12 @@ export default function Home() {
             <div key={step.num} className="relative flex flex-col gap-4 rounded-[18px] border border-white/[0.07] bg-[#12141C] p-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#8FD400]/10 text-xl">
-                  {step.icon}
+                  <Icon name={step.icon} />
                 </span>
                 <span className="font-mono text-[11px] font-bold text-[#8FD400]/50">{step.num}</span>
               </div>
               <h3 className="font-heading text-[16px] font-bold text-[#F5F6FA]">{step.title}</h3>
-              <p className="text-[13px] leading-[1.7] text-[#9BA1B0]">{step.desc}</p>
+              <p className="text-[13px] leading-[1.7] text-[#AEB4C2]">{step.desc}</p>
               {i < processSteps.length - 1 && (
                 <span className="absolute -right-3 top-7 hidden text-[#8FD400]/30 md:block">→</span>
               )}
@@ -204,7 +205,7 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="text-[13.5px] font-semibold text-[#F5F6FA]">{item.name}</p>
-                      <p className="text-[12px] text-[#9BA1B0]">{item.role} · {item.company}</p>
+                      <p className="text-[12px] text-[#AEB4C2]">{item.role} · {item.company}</p>
                     </div>
                   </div>
                 </div>

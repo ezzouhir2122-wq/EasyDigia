@@ -99,7 +99,7 @@ export default function AdminBlog() {
             EasyDigia — Admin
           </div>
           <h1 className="text-[28px] font-bold tracking-tight">Gestion du Blog IA</h1>
-          <p className="mt-1 text-[14px] text-[#9BA1B0]">
+          <p className="mt-1 text-[14px] text-[#AEB4C2]">
             Générez des articles en FR/EN/AR avec Grok, Gemini ou Claude
           </p>
         </div>
@@ -119,7 +119,7 @@ export default function AdminBlog() {
                   className={`flex items-center gap-2 rounded-[10px] border px-4 py-2.5 text-[13px] font-medium transition ${
                     provider === p.value
                       ? "border-[#8FD400]/60 bg-[#8FD400]/10 text-[#C6FF00]"
-                      : "border-white/10 text-[#9BA1B0] hover:border-white/20"
+                      : "border-white/10 text-[#AEB4C2] hover:border-white/20"
                   }`}
                 >
                   <span>{p.icon}</span>
@@ -134,7 +134,7 @@ export default function AdminBlog() {
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="Ex: Comment l'IA améliore la relation client dans le retail"
-                className="flex-1 rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#9BA1B0]/50 outline-none focus:border-[#8FD400]/60"
+                className="flex-1 rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#AEB4C2]/50 outline-none focus:border-[#8FD400]/60"
                 disabled={generating}
               />
               <select
@@ -178,9 +178,9 @@ export default function AdminBlog() {
             Articles ({articles.length})
           </h2>
           {loading ? (
-            <p className="text-[14px] text-[#9BA1B0]">Chargement…</p>
+            <p className="text-[14px] text-[#AEB4C2]">Chargement…</p>
           ) : articles.length === 0 ? (
-            <p className="text-[14px] text-[#9BA1B0]">Aucun article. Générez-en un ci-dessus.</p>
+            <p className="text-[14px] text-[#AEB4C2]">Aucun article. Générez-en un ci-dessus.</p>
           ) : (
             <div className="flex flex-col gap-3">
               {articles.map((article) => {
@@ -196,22 +196,22 @@ export default function AdminBlog() {
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                             article.published
                               ? "bg-[#8FD400]/20 text-[#C6FF00]"
-                              : "bg-white/10 text-[#9BA1B0]"
+                              : "bg-white/10 text-[#AEB4C2]"
                           }`}
                         >
                           {article.published ? "Publié" : "Brouillon"}
                         </span>
-                        <span className="text-[11px] text-[#9BA1B0]/60 font-mono">
+                        <span className="text-[11px] text-[#AEB4C2]/60 font-mono">
                           {article.category}
                         </span>
-                        <span className="text-[11px] text-[#9BA1B0]/40">
+                        <span className="text-[11px] text-[#AEB4C2]/40">
                           {new Date(article.created_at).toLocaleDateString("fr-FR")}
                         </span>
                       </div>
                       <p className="text-[14px] font-medium text-[#F5F6FA] truncate">
                         {fr?.title ?? article.slug}
                       </p>
-                      <p className="mt-0.5 text-[12.5px] text-[#9BA1B0]/70 truncate">
+                      <p className="mt-0.5 text-[12.5px] text-[#AEB4C2]/70 truncate">
                         {fr?.excerpt ?? ""}
                       </p>
                     </div>
@@ -220,7 +220,7 @@ export default function AdminBlog() {
                         onClick={() => togglePublish(article)}
                         className={`rounded-[8px] px-3 py-1.5 text-[12px] font-semibold transition ${
                           article.published
-                            ? "border border-white/10 text-[#9BA1B0] hover:border-red-500/40 hover:text-red-400"
+                            ? "border border-white/10 text-[#AEB4C2] hover:border-red-500/40 hover:text-red-400"
                             : "border border-[#8FD400]/30 text-[#8FD400] hover:bg-[#8FD400]/10"
                         }`}
                       >
@@ -228,7 +228,7 @@ export default function AdminBlog() {
                       </button>
                       <button
                         onClick={() => deleteArticle(article.id)}
-                        className="rounded-[8px] border border-white/07 px-3 py-1.5 text-[12px] text-[#9BA1B0]/60 transition hover:border-red-500/40 hover:text-red-400"
+                        className="rounded-[8px] border border-white/07 px-3 py-1.5 text-[12px] text-[#AEB4C2]/60 transition hover:border-red-500/40 hover:text-red-400"
                       >
                         Suppr.
                       </button>

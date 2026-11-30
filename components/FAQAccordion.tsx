@@ -42,7 +42,7 @@ export function FAQAccordion({ categories }: { categories: Category[] }) {
                   </button>
                   {isOpen && (
                     <div className="border-t border-white/[0.05] px-6 pb-5 pt-4">
-                      <p className="text-[14px] leading-[1.75] text-[#9BA1B0]">{item.a}</p>
+                      <p className="text-[14px] leading-[1.75] text-[#AEB4C2]">{item.a}</p>
                     </div>
                   )}
                 </div>

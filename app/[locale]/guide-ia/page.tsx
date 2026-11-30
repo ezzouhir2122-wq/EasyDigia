@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { Orbs } from "@/components/Orbs";
 import { GuideDownloadForm } from "@/components/GuideDownloadForm";
@@ -33,7 +34,7 @@ export default function GuideIAPage() {
           {/* Left — copy */}
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-brand">
-              📥 Téléchargement gratuit
+              <Icon name="📥" /> Téléchargement gratuit
             </div>
 
             <h1 className="mb-4 text-[36px] font-extrabold leading-[1.15] tracking-tight text-ink lg:text-[48px]">
@@ -52,15 +53,15 @@ export default function GuideIAPage() {
             <ul className="mb-8 space-y-3">
               {BENEFITS.map((b) => (
                 <li key={b.text} className="flex items-start gap-3">
-                  <span className="mt-0.5 text-[18px]">{b.icon}</span>
+                  <span className="mt-0.5 text-[18px]"><Icon name={b.icon} /></span>
                   <span className="text-[14px] text-[#C8CDD8]">{b.text}</span>
                 </li>
               ))}
             </ul>
 
             <div className="flex items-center gap-3 text-[12px] text-muted">
-              <span className="rounded-full border border-white/10 px-3 py-1">📄 4 pages</span>
-              <span className="rounded-full border border-white/10 px-3 py-1">⚡ Accès immédiat</span>
+              <span className="rounded-full border border-white/10 px-3 py-1"><Icon name="📄" /> 4 pages</span>
+              <span className="rounded-full border border-white/10 px-3 py-1"><Icon name="⚡" /> Accès immédiat</span>
               <span className="rounded-full border border-white/10 px-3 py-1">🆓 100% gratuit</span>
             </div>
           </div>

@@ -125,7 +125,7 @@
 .prose-blog p {
   font-size: 16px;
   line-height: 1.8;
-  color: #9BA1B0;
+  color: #AEB4C2;
   margin-bottom: 1.25rem;
 }
 .prose-blog strong {
@@ -160,7 +160,7 @@
   position: relative;
   font-size: 16px;
   line-height: 1.8;
-  color: #9BA1B0;
+  color: #AEB4C2;
   margin-bottom: 0.5rem;
 }
 .prose-blog ul li::before {
@@ -190,7 +190,7 @@
   padding: 11px 16px;
   border-bottom: 1px solid #1e293b;
   text-align: left;
-  color: #9BA1B0;
+  color: #AEB4C2;
 }
 .prose-blog table th {
   background: #1e293b;

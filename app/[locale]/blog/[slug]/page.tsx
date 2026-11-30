@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -178,7 +179,7 @@ export default async function BlogArticle({
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <span className="flex items-center gap-1.5 rounded-[20px] border border-brand/20 bg-brand/[0.08] px-3 py-[4px] text-[12px] font-medium text-brand-bright">
-            <span>{CATEGORY_ICONS[article.category as string] ?? "✏️"}</span>
+            <span><Icon name={CATEGORY_ICONS[article.category as string] ?? "✏️"} /></span>
             {loc.tag}
           </span>
           <span className="text-[13px] text-muted/60">
@@ -254,7 +255,7 @@ export default async function BlogArticle({
           <div className="mx-auto max-w-[1100px] px-[6vw] py-16">
             <div className="mb-8 flex items-center gap-3">
               <div className="h-px flex-1 bg-white/[0.06]" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#9BA1B0]/60">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#AEB4C2]/60">
                 Articles similaires
               </span>
               <div className="h-px flex-1 bg-white/[0.06]" />
@@ -273,7 +274,7 @@ export default async function BlogArticle({
                   >
                     <div className="mb-3 flex items-center gap-2">
                       <span className="text-[16px]">
-                        {CATEGORY_ICONS[a.category] ?? "✏️"}
+                        <Icon name={CATEGORY_ICONS[a.category] ?? "✏️"} />
                       </span>
                       <span className="rounded-full border border-[#8FD400]/20 bg-[#8FD400]/[0.06] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#C6FF00]">
                         {content.tag}
@@ -282,11 +283,11 @@ export default async function BlogArticle({
                     <h3 className="mb-2 flex-1 font-heading text-[15px] font-bold leading-[1.3] text-[#F5F6FA] transition group-hover:text-[#C6FF00]">
                       {content.title}
                     </h3>
-                    <p className="mb-4 line-clamp-2 text-[13px] leading-[1.6] text-[#9BA1B0]">
+                    <p className="mb-4 line-clamp-2 text-[13px] leading-[1.6] text-[#AEB4C2]">
                       {content.excerpt}
                     </p>
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] text-[#9BA1B0]/60">
+                      <span className="text-[12px] text-[#AEB4C2]/60">
                         {a.read_min} {t("minRead")}
                       </span>
                       <span className="text-[13px] font-semibold text-[#8FD400] transition group-hover:translate-x-1">

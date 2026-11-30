@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -141,7 +142,7 @@ export default async function Blog() {
                 {/* Meta */}
                 <div className="mb-4 flex flex-wrap items-center gap-3">
                   <span className="flex items-center gap-1.5 rounded-[20px] border border-brand/20 bg-brand/[0.08] px-3 py-[4px] text-[12px] font-medium text-brand-bright">
-                    <span>{CATEGORY_ICONS[article.category] ?? "✏️"}</span>
+                    <span><Icon name={CATEGORY_ICONS[article.category] ?? "✏️"} /></span>
                     {loc.tag}
                   </span>
                   <span className="text-[13px] text-muted/60">

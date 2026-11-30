@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 
 export function FloatingCTA() {
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     function onScroll() {
@@ -14,15 +15,16 @@ export function FloatingCTA() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (!visible) return null;
+  // Hidden on /contact: the bar would cover the last form fields and duplicates the form
+  if (!visible || pathname === "/contact") return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[90] border-t border-[#8FD400]/20 bg-[#0D0F17]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-[6vw] py-3">
-        <p className="hidden text-[13.5px] font-medium text-[#9BA1B0] sm:block">
+        <p className="hidden text-[13.5px] font-medium text-[#AEB4C2] sm:block">
           <span className="text-[#F5F6FA]">Audit gratuit</span> — Identifiez vos gains d&apos;automatisation en 30 min · Réponse sous 24h
         </p>
-        <p className="text-[13px] font-medium text-[#9BA1B0] sm:hidden">
+        <p className="text-[13px] font-medium text-[#AEB4C2] sm:hidden">
           Audit gratuit · Réponse sous 24h
         </p>
         <Link

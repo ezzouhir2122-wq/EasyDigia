@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/Container";
 import { ContactForm } from "@/components/ContactForm";
@@ -46,18 +47,18 @@ export default function Contact() {
               href="mailto:contact@easydigia.com"
               className="flex items-center gap-3 rounded-[10px] border border-white/10 bg-white/[0.03] px-4 py-3 text-[14px] text-muted transition hover:border-brand/40 hover:text-ink"
             >
-              <span className="text-[16px]">✉️</span>
+              <span className="text-[16px]"><Icon name="✉️" /></span>
               contact@easydigia.com
             </a>
             <a
               href="tel:+212781995665"
               className="flex items-center gap-3 rounded-[10px] border border-white/10 bg-white/[0.03] px-4 py-3 text-[14px] text-muted transition hover:border-brand/40 hover:text-ink"
             >
-              <span className="text-[16px]">📞</span>
+              <span className="text-[16px]"><Icon name="📞" /></span>
               +212 781 995 665
             </a>
             <span className="flex items-center gap-3 rounded-[10px] border border-white/10 bg-white/[0.03] px-4 py-3 text-[14px] text-muted">
-              <span className="text-[16px]">📍</span>
+              <span className="text-[16px]"><Icon name="📍" /></span>
               Marrakech, Maroc
             </span>
           </div>
@@ -67,7 +68,7 @@ export default function Contact() {
             href="tel:+212781995665"
             className="flex items-center justify-center gap-3 rounded-lg bg-gradient-to-br from-brand to-brand-deep px-6 py-4 text-[15px] font-semibold text-white shadow-[0_4px_20px_rgba(143,212,0,0.35)] transition hover:opacity-90"
           >
-            <span className="text-[18px]">📞</span>
+            <span className="text-[18px]"><Icon name="📞" /></span>
             Appeler maintenant
           </a>
 

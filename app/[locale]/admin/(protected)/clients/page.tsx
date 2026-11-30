@@ -79,14 +79,14 @@ export default function AdminClients() {
               EasyDigia — Admin
             </div>
             <h1 className="text-[28px] font-bold tracking-tight">Clients</h1>
-            <p className="mt-1 text-[14px] text-[#9BA1B0]">
+            <p className="mt-1 text-[14px] text-[#AEB4C2]">
               Leads convertis en clients ({clients.length})
             </p>
           </div>
           <button
             onClick={() => exportCSV(clients)}
             disabled={clients.length === 0}
-            className="rounded-[9px] border border-white/10 px-4 py-2 text-[13px] text-[#9BA1B0] transition hover:border-[#8FD400]/40 hover:text-[#C6FF00] disabled:opacity-40"
+            className="rounded-[9px] border border-white/10 px-4 py-2 text-[13px] text-[#AEB4C2] transition hover:border-[#8FD400]/40 hover:text-[#C6FF00] disabled:opacity-40"
           >
             ↓ Export CSV
           </button>
@@ -96,21 +96,21 @@ export default function AdminClients() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Rechercher un client (nom, email, société)…"
-          className="mb-5 w-full max-w-[380px] rounded-[10px] border border-white/10 bg-[#12141C] px-4 py-2.5 text-[14px] text-[#F5F6FA] placeholder-[#9BA1B0]/40 outline-none transition focus:border-[#8FD400]/40"
+          className="mb-5 w-full max-w-[380px] rounded-[10px] border border-white/10 bg-[#12141C] px-4 py-2.5 text-[14px] text-[#F5F6FA] placeholder-[#AEB4C2]/40 outline-none transition focus:border-[#8FD400]/40"
         />
 
         <div className="overflow-hidden rounded-[18px] border border-white/10 bg-[#12141C]">
           {loading ? (
-            <div className="p-8 text-center text-[14px] text-[#9BA1B0]">Chargement…</div>
+            <div className="p-8 text-center text-[14px] text-[#AEB4C2]">Chargement…</div>
           ) : clients.length === 0 ? (
-            <div className="p-8 text-center text-[14px] text-[#9BA1B0]">
+            <div className="p-8 text-center text-[14px] text-[#AEB4C2]">
               Aucun client pour l&apos;instant. Passez un lead au statut « Client » depuis la page Leads.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-white/[0.07] text-left text-[11px] uppercase tracking-[0.08em] text-[#9BA1B0]">
+                  <tr className="border-b border-white/[0.07] text-left text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">
                     <th className="px-5 py-3.5">Client</th>
                     <th className="px-4 py-3.5 max-md:hidden">Société</th>
                     <th className="px-4 py-3.5 max-sm:hidden">Service</th>
@@ -127,18 +127,18 @@ export default function AdminClients() {
                           {l.email}
                         </a>
                       </td>
-                      <td className="px-4 py-3.5 text-[#9BA1B0] max-md:hidden">{l.company ?? "—"}</td>
-                      <td className="px-4 py-3.5 text-[#9BA1B0] max-sm:hidden">{l.service ?? "—"}</td>
+                      <td className="px-4 py-3.5 text-[#AEB4C2] max-md:hidden">{l.company ?? "—"}</td>
+                      <td className="px-4 py-3.5 text-[#AEB4C2] max-sm:hidden">{l.service ?? "—"}</td>
                       <td className="px-4 py-3.5">
                         {l.quote_sent_at ? (
                           <span className="rounded-full bg-[#8FD400]/20 px-2.5 py-1 text-[11px] font-semibold text-[#C6FF00]">
                             Envoyé
                           </span>
                         ) : (
-                          <span className="text-[#9BA1B0]/60">—</span>
+                          <span className="text-[#AEB4C2]/60">—</span>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 text-[#9BA1B0]/70 max-sm:hidden">
+                      <td className="px-4 py-3.5 text-[#AEB4C2]/70 max-sm:hidden">
                         {new Date(l.created_at).toLocaleDateString("fr-FR")}
                       </td>
                     </tr>

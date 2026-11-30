@@ -23,7 +23,7 @@ const STATUS_META: Record<string, { label: string; color: string }> = {
   new: { label: "Nouveau", color: "bg-blue-500/20 text-blue-400" },
   contacted: { label: "Contacté", color: "bg-amber-500/20 text-amber-400" },
   converted: { label: "Client", color: "bg-[#8FD400]/20 text-[#C6FF00]" },
-  archived: { label: "Archivé", color: "bg-white/10 text-[#9BA1B0]" },
+  archived: { label: "Archivé", color: "bg-white/10 text-[#AEB4C2]" },
 };
 
 function statusLabel(s?: string) {
@@ -114,7 +114,7 @@ export default function AdminDashboard() {
             EasyDigia — Admin
           </div>
           <h1 className="text-[28px] font-bold tracking-tight">Tableau de bord</h1>
-          <p className="mt-1 text-[14px] text-[#9BA1B0]">
+          <p className="mt-1 text-[14px] text-[#AEB4C2]">
             Vue d&apos;ensemble des leads, clients et facturation.
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function AdminDashboard() {
               className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition ${
                 category === c.value
                   ? "bg-[#8FD400]/15 text-[#C6FF00] ring-1 ring-[#8FD400]/40"
-                  : "border border-white/10 text-[#9BA1B0] hover:border-white/20"
+                  : "border border-white/10 text-[#AEB4C2] hover:border-white/20"
               }`}
             >
               {c.label} ({loading ? "…" : catCounts[c.value]})
@@ -147,13 +147,13 @@ export default function AdminDashboard() {
             >
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-[20px]">{c.icon}</span>
-                <span className="text-[#9BA1B0] opacity-0 transition group-hover:opacity-100">→</span>
+                <span className="text-[#AEB4C2] opacity-0 transition group-hover:opacity-100">→</span>
               </div>
               <div className="text-[30px] font-bold leading-none tracking-tight">
                 {loading ? "…" : c.value}
               </div>
               <div className="mt-1.5 text-[13px] font-medium text-[#F5F6FA]">{c.label}</div>
-              <div className="mt-0.5 text-[12px] text-[#9BA1B0]">{c.hint}</div>
+              <div className="mt-0.5 text-[12px] text-[#AEB4C2]">{c.hint}</div>
             </Link>
           ))}
         </div>
@@ -168,9 +168,9 @@ export default function AdminDashboard() {
               </Link>
             </div>
             {loading ? (
-              <div className="p-8 text-center text-[14px] text-[#9BA1B0]">Chargement…</div>
+              <div className="p-8 text-center text-[14px] text-[#AEB4C2]">Chargement…</div>
             ) : recent.length === 0 ? (
-              <div className="p-8 text-center text-[14px] text-[#9BA1B0]">Aucun lead pour l&apos;instant.</div>
+              <div className="p-8 text-center text-[14px] text-[#AEB4C2]">Aucun lead pour l&apos;instant.</div>
             ) : (
               <table className="w-full border-collapse text-[13.5px]">
                 <tbody>
@@ -184,8 +184,8 @@ export default function AdminDashboard() {
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 text-[#9BA1B0] max-sm:hidden">{l.email}</td>
-                      <td className="px-4 py-3.5 text-[#9BA1B0]/70 max-md:hidden">
+                      <td className="px-4 py-3.5 text-[#AEB4C2] max-sm:hidden">{l.email}</td>
+                      <td className="px-4 py-3.5 text-[#AEB4C2]/70 max-md:hidden">
                         {new Date(l.created_at).toLocaleDateString("fr-FR")}
                       </td>
                       <td className="px-4 py-3.5">
@@ -204,7 +204,7 @@ export default function AdminDashboard() {
           <div className="rounded-[18px] border border-white/10 bg-[#12141C] p-5">
             <h2 className="mb-4 text-[15px] font-semibold">Répartition</h2>
             {loading ? (
-              <div className="text-[14px] text-[#9BA1B0]">Chargement…</div>
+              <div className="text-[14px] text-[#AEB4C2]">Chargement…</div>
             ) : (
               <div className="space-y-3">
                 {Object.entries(STATUS_META).map(([key, meta]) => {
@@ -213,7 +213,7 @@ export default function AdminDashboard() {
                   return (
                     <div key={key}>
                       <div className="mb-1 flex items-center justify-between text-[12.5px]">
-                        <span className="text-[#9BA1B0]">{meta.label}</span>
+                        <span className="text-[#AEB4C2]">{meta.label}</span>
                         <span className="font-medium">{count}</span>
                       </div>
                       <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">

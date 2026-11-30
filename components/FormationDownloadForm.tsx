@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/Icon";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -38,12 +39,12 @@ export function FormationDownloadForm() {
   if (status === "ok") {
     return (
       <div className="rounded-[16px] border border-[#8FD400]/30 bg-[#8FD400]/10 p-8 text-center" role="status">
-        <div className="mb-3 text-[40px]">📩</div>
+        <div className="mb-3 text-[40px]"><Icon name="📩" /></div>
         <h3 className="text-[20px] font-bold text-[#F5F6FA]">{t("successTitle")}</h3>
-        <p className="mt-2 text-[14px] text-[#9BA1B0]">
+        <p className="mt-2 text-[14px] text-[#AEB4C2]">
           {t("successSub")} <strong className="text-[#F5F6FA]">{email}</strong>
         </p>
-        <p className="mt-2 text-[13px] text-[#9BA1B0]">{t("spam")}</p>
+        <p className="mt-2 text-[13px] text-[#AEB4C2]">{t("spam")}</p>
       </div>
     );
   }
@@ -51,19 +52,19 @@ export function FormationDownloadForm() {
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-[13px] text-[#9BA1B0]">
+        <label className="grid gap-1.5 text-[13px] text-[#AEB4C2]">
           <span>
             {t("name")} <span className="text-[#8FD400]">*</span>
           </span>
           <input name="name" required maxLength={120} autoComplete="name" className={field} />
         </label>
-        <label className="grid gap-1.5 text-[13px] text-[#9BA1B0]">
+        <label className="grid gap-1.5 text-[13px] text-[#AEB4C2]">
           <span>
             {t("email")} <span className="text-[#8FD400]">*</span>
           </span>
           <input name="email" type="email" required autoComplete="email" className={field} />
         </label>
-        <label className="grid gap-1.5 text-[13px] text-[#9BA1B0]">
+        <label className="grid gap-1.5 text-[13px] text-[#AEB4C2]">
           <span>
             {t("phone")} <span className="text-[#8FD400]">*</span>
           </span>
@@ -80,7 +81,7 @@ export function FormationDownloadForm() {
             className={field}
           />
         </label>
-        <label className="grid gap-1.5 text-[13px] text-[#9BA1B0]">
+        <label className="grid gap-1.5 text-[13px] text-[#AEB4C2]">
           {t("company")}
           <input name="company" maxLength={120} autoComplete="organization" className={field} />
         </label>

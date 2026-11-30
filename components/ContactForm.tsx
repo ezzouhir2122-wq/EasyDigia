@@ -1,10 +1,12 @@
 "use client";
+import { Icon } from "@/components/Icon";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 export function ContactForm() {
   const t = useTranslations("contact");
   const locale = useLocale();
+  const services = useTranslations("services").raw("items") as { title: string }[];
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -39,7 +41,7 @@ export function ContactForm() {
     return (
       <div className="mt-8 flex max-w-xl flex-col items-center gap-4 rounded-[16px] border border-[#8FD400]/20 bg-[#8FD400]/5 px-8 py-12 text-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#8FD400]/15 text-3xl">
-          ✅
+          <Icon name="✅" />
         </div>
         <h2 className="text-xl font-semibold text-ink">{t("success")}</h2>
         <p className="text-sm text-muted">Nous vous répondons sous 24h.</p>
@@ -71,7 +73,13 @@ export function ContactForm() {
       </div>
       <label className="grid gap-1.5 text-[14px] text-muted">
         {t("service")}
-        <input name="service" className={field} />
+        <select name="service" defaultValue="" className={`${field} bg-base`}>
+          <option value="">{t("servicePlaceholder")}</option>
+          {services.map((s) => (
+            <option key={s.title} value={s.title}>{s.title}</option>
+          ))}
+          <option value={t("serviceOther")}>{t("serviceOther")}</option>
+        </select>
       </label>
       <label className="grid gap-1.5 text-[14px] text-muted">
         {t("message")} <span className="text-brand">*</span>
@@ -88,6 +96,7 @@ export function ContactForm() {
       >
         {status === "sending" ? "Envoi en cours…" : t("submit")}
       </button>
+      <p className="text-center text-[13px] text-muted">{t("reassurance")}</p>
       {status === "error" && <p className="text-red-400">{t("error")}</p>}
     </form>
   );

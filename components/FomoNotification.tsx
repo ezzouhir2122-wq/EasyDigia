@@ -63,7 +63,7 @@ export function FomoNotification() {
           <p className="text-[13px] leading-[1.4] text-[#F5F6FA]">
             <span className="font-semibold">{entry.name}</span> {entry.action}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#9BA1B0]">
+          <p className="mt-0.5 text-[11px] text-[#AEB4C2]">
             {entry.city} · {entry.ago}
           </p>
         </div>

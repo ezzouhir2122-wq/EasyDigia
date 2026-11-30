@@ -74,7 +74,7 @@ export default function AuthPage() {
                 className={`flex-1 rounded-[9px] py-2.5 text-[13.5px] font-semibold transition ${
                   mode === m
                     ? "bg-[#12141C] text-[#F5F6FA] shadow-sm"
-                    : "text-[#9BA1B0] hover:text-[#F5F6FA]"
+                    : "text-[#AEB4C2] hover:text-[#F5F6FA]"
                 }`}
               >
                 {m === "signin" ? "Se connecter" : "S'inscrire"}
@@ -85,20 +85,20 @@ export default function AuthPage() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             {mode === "signup" && (
               <div className="flex flex-col gap-1.5">
-                <label className="text-[12.5px] font-medium text-[#9BA1B0]">Nom complet</label>
+                <label className="text-[12.5px] font-medium text-[#AEB4C2]">Nom complet</label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
                   placeholder="Votre prénom et nom"
-                  className="rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#9BA1B0]/40 outline-none transition focus:border-[#8FD400]/60"
+                  className="rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#AEB4C2]/40 outline-none transition focus:border-[#8FD400]/60"
                 />
               </div>
             )}
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[12.5px] font-medium text-[#9BA1B0]">Email</label>
+              <label className="text-[12.5px] font-medium text-[#AEB4C2]">Email</label>
               <input
                 type="email"
                 value={email}
@@ -106,12 +106,12 @@ export default function AuthPage() {
                 required
                 autoComplete="email"
                 placeholder="vous@exemple.com"
-                className="rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#9BA1B0]/40 outline-none transition focus:border-[#8FD400]/60"
+                className="rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#AEB4C2]/40 outline-none transition focus:border-[#8FD400]/60"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[12.5px] font-medium text-[#9BA1B0]">Mot de passe</label>
+              <label className="text-[12.5px] font-medium text-[#AEB4C2]">Mot de passe</label>
               <input
                 type="password"
                 value={password}
@@ -120,10 +120,10 @@ export default function AuthPage() {
                 autoComplete={mode === "signup" ? "new-password" : "current-password"}
                 placeholder="••••••••"
                 minLength={6}
-                className="rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#9BA1B0]/40 outline-none transition focus:border-[#8FD400]/60"
+                className="rounded-[10px] border border-white/10 bg-[#0A0B10] px-4 py-3 text-[15px] text-[#F5F6FA] placeholder-[#AEB4C2]/40 outline-none transition focus:border-[#8FD400]/60"
               />
               {mode === "signup" && (
-                <span className="text-[11.5px] text-[#9BA1B0]/60">Minimum 6 caractères</span>
+                <span className="text-[11.5px] text-[#AEB4C2]/60">Minimum 6 caractères</span>
               )}
             </div>
 
@@ -153,7 +153,7 @@ export default function AuthPage() {
           </form>
 
           {mode === "signin" && (
-            <p className="mt-5 text-center text-[13px] text-[#9BA1B0]">
+            <p className="mt-5 text-center text-[13px] text-[#AEB4C2]">
               Pas encore de compte ?{" "}
               <button
                 onClick={() => setMode("signup")}
@@ -165,7 +165,7 @@ export default function AuthPage() {
           )}
         </div>
 
-        <p className="mt-6 text-center text-[12px] text-[#9BA1B0]/50">
+        <p className="mt-6 text-center text-[12px] text-[#AEB4C2]/50">
           En créant un compte, vous acceptez nos conditions d'utilisation.
         </p>
       </div>

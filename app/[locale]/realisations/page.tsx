@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -229,7 +230,7 @@ export default function Realisations() {
         <h1 className="font-heading text-[clamp(32px,5vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-[#F5F6FA]">
           {t("title")}
         </h1>
-        <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-[1.65] text-[#9BA1B0]">
+        <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-[1.65] text-[#AEB4C2]">
           {t("sub")}
         </p>
       </section>
@@ -238,7 +239,7 @@ export default function Realisations() {
       <section className="mx-auto max-w-[1100px] px-[6vw] pb-24">
         <div className="mb-8 flex items-center gap-3">
           <div className="h-px flex-1 bg-white/[0.06]" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#9BA1B0]/60">
+          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#AEB4C2]/60">
             Projets & applications
           </span>
           <div className="h-px flex-1 bg-white/[0.06]" />
@@ -259,7 +260,7 @@ export default function Realisations() {
                 {/* Header */}
                 <div className="mb-4 flex items-start gap-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#8FD400]/10 text-[22px]">
-                    {p.icon}
+                    <Icon name={p.icon} />
                   </span>
                   <div className="min-w-0">
                     <span className="whitespace-nowrap rounded-full border border-[#8FD400]/25 bg-[#8FD400]/[0.07] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#C6FF00]">
@@ -268,7 +269,7 @@ export default function Realisations() {
                     <p className="mt-1 font-heading text-[16px] font-bold text-[#F5F6FA]">
                       {p.name}
                     </p>
-                    <p className="whitespace-nowrap text-[12px] text-[#9BA1B0]">{p.sector}</p>
+                    <p className="whitespace-nowrap text-[12px] text-[#AEB4C2]">{p.sector}</p>
                   </div>
                 </div>
 
@@ -276,7 +277,7 @@ export default function Realisations() {
                 <p className="mb-4 text-[14px] font-semibold leading-[1.35] text-[#F5F6FA]/90">
                   {p.title}
                 </p>
-                <p className="mb-5 flex-1 text-[13px] leading-[1.65] text-[#9BA1B0]">
+                <p className="mb-5 flex-1 text-[13px] leading-[1.65] text-[#AEB4C2]">
                   {p.desc}
                 </p>
 
@@ -290,7 +291,7 @@ export default function Realisations() {
                       <p className="font-heading text-[13px] font-bold text-[#C6FF00]">
                         {s.value}
                       </p>
-                      <p className="text-[10px] leading-[1.3] text-[#9BA1B0]">{s.label}</p>
+                      <p className="text-[10px] leading-[1.3] text-[#AEB4C2]">{s.label}</p>
                     </div>
                   ))}
                 </div>
@@ -311,7 +312,7 @@ export default function Realisations() {
         <div className="mx-auto max-w-[1100px] px-[6vw] py-20">
           <div className="mb-8 flex items-center gap-3">
             <div className="h-px flex-1 bg-white/[0.06]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#9BA1B0]/60">
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#AEB4C2]/60">
               Cas clients — automatisation & IA
             </span>
             <div className="h-px flex-1 bg-white/[0.06]" />
@@ -330,14 +331,14 @@ export default function Realisations() {
                   <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#8FD400]/10 text-[22px]">
-                        {c.icon}
+                        <Icon name={c.icon} />
                       </span>
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded-full border border-[#8FD400]/25 bg-[#8FD400]/[0.07] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#C6FF00]">
                             {c.tag}
                           </span>
-                          <span className="text-[12px] text-[#9BA1B0]">
+                          <span className="text-[12px] text-[#AEB4C2]">
                             {c.sector} · {c.location}
                           </span>
                         </div>
@@ -357,7 +358,7 @@ export default function Realisations() {
                           <p className="font-heading text-[16px] font-bold text-[#C6FF00]">
                             {r.value}
                           </p>
-                          <p className="text-[11px] text-[#9BA1B0]">{r.label}</p>
+                          <p className="text-[11px] text-[#AEB4C2]">{r.label}</p>
                         </div>
                       ))}
                     </div>
@@ -366,13 +367,13 @@ export default function Realisations() {
                   {/* Body */}
                   <div className="grid gap-5 md:grid-cols-2">
                     <div>
-                      <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#9BA1B0]/60">
+                      <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#AEB4C2]/60">
                         Contexte
                       </p>
                       <p className="text-[14px] leading-[1.7] text-[#F5F6FA]/80">{c.context}</p>
                     </div>
                     <div>
-                      <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#9BA1B0]/60">
+                      <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#AEB4C2]/60">
                         Solution
                       </p>
                       <p className="text-[14px] leading-[1.7] text-[#F5F6FA]/80">{c.solution}</p>
@@ -395,7 +396,7 @@ export default function Realisations() {
             <h3 className="mb-4 font-heading text-[24px] font-bold text-[#F5F6FA]">
               {t("ctaTitle")}
             </h3>
-            <p className="mb-7 text-[15px] text-[#9BA1B0]">{t("ctaSub")}</p>
+            <p className="mb-7 text-[15px] text-[#AEB4C2]">{t("ctaSub")}</p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-[12px] bg-gradient-to-br from-[#8FD400] to-[#C6FF00] px-8 py-3.5 text-[15px] font-bold text-[#0A0B10] shadow-[0_4px_24px_rgba(143,212,0,0.4)] transition hover:opacity-90"

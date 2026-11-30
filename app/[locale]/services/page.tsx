@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -91,7 +92,7 @@ export default function Services() {
               {/* Main content */}
               <div className="flex flex-1 items-start gap-6 p-9 max-sm:flex-col">
                 <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[13px] bg-brand/10 text-2xl">
-                  {svc.icon}
+                  <Icon name={svc.icon} />
                 </div>
                 <div>
                   <div className="mb-2.5 flex flex-wrap items-baseline gap-3">

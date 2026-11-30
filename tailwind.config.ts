@@ -11,7 +11,7 @@ const config: Config = {
         base: "#0A0B10",
         surface: "#12141C",
         ink: "#F5F6FA",
-        muted: "#9BA1B0",
+        muted: "#AEB4C2",
         brand: { DEFAULT: "#8FD400", bright: "#C6FF00", deep: "#5E9200" },
       },
       fontFamily: {
