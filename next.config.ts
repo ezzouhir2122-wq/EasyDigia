@@ -25,8 +25,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.pexels.com" },
       { protocol: "https", hostname: "cdn.pixabay.com" },
       { protocol: "https", hostname: "rqijaagnyqjcbelaygzi.supabase.co" },
-      // blog covers served from public/blog, stored as absolute URLs for OG/schema
-      { protocol: "https", hostname: "www.easydigia.com", pathname: "/blog/**" },
+      // blog covers in public/images/blog (public/blog is shadowed by the /blog redirect); absolute URLs for OG/schema
+      { protocol: "https", hostname: "www.easydigia.com", pathname: "/images/blog/**" },
     ],
   },
   async redirects() {
