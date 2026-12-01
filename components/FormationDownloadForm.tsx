@@ -3,8 +3,8 @@ import { Icon } from "@/components/Icon";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-export function FormationDownloadForm() {
-  const t = useTranslations("formations.download");
+export function FormationDownloadForm({ kit = "formation" }: { kit?: "formation" | "skills" }) {
+  const t = useTranslations(kit === "skills" ? "formations.skills" : "formations.download");
   const locale = useLocale();
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [email, setEmail] = useState("");
@@ -24,6 +24,7 @@ export function FormationDownloadForm() {
           phone: String(form.get("phone") || ""),
           company: String(form.get("company") || ""),
           locale,
+          kit,
         }),
       });
       setEmail(to);

@@ -64,6 +64,21 @@ export default function Formations() {
           <FormationDownloadForm />
         </div>
       </section>
+
+      <section id="skills" className="mx-auto max-w-[720px] px-[6vw] pb-24">
+        <div className="rounded-[22px] border border-[#8FD400]/20 bg-[#12141C] p-6 sm:p-8">
+          <div className="mb-3 text-center font-mono text-[12px] uppercase tracking-[0.1em] text-[#8FD400]">
+            {t("skills.kicker")}
+          </div>
+          <h2 className="text-center font-heading text-[clamp(22px,3vw,30px)] font-bold text-[#F5F6FA]">
+            {t("skills.title")}
+          </h2>
+          <p className="mx-auto mt-3 mb-7 max-w-[520px] text-center text-[14.5px] leading-[1.65] text-[#AEB4C2]">
+            {t("skills.sub")}
+          </p>
+          <FormationDownloadForm kit="skills" />
+        </div>
+      </section>
     </main>
   );
 }

@@ -340,6 +340,21 @@
       "successSub": "Both PDFs were sent as attachments to",
       "spam": "Nothing within 2 minutes? Check your spam folder."
     },
+    "skills": {
+      "kicker": "Free guide",
+      "title": "My Claude Code skills",
+      "sub": "The Claude Code plugins and skills we use at EasyDigIA (workflow, design, blog, SEO, security…), with what each one does and where to install it (in French). Fill in the form: the PDF is sent to your email.",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "company": "Company",
+      "submit": "Send me the guide →",
+      "sending": "Sending…",
+      "error": "Something went wrong. Try again or contact us.",
+      "successTitle": "Sent! Check your inbox",
+      "successSub": "The guide was sent as an attachment to",
+      "spam": "Nothing within 2 minutes? Check your spam folder."
+    },
     "items": [
       {
         "title": "Build your first AI agent",
