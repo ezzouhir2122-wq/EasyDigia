@@ -2,6 +2,7 @@ type AirtableLead = {
   name: string;
   email: string;
   company?: string;
+  phone?: string;
   service?: string;
   message?: string;
   locale?: string;
@@ -41,6 +42,7 @@ export async function saveLeadToAirtable(lead: AirtableLead) {
             Nom: lead.name,
             Email: lead.email,
             Entreprise: lead.company ?? "",
+            "Téléphone": lead.phone ?? "",
             Service: lead.service ?? "",
             Message: lead.message ?? "",
             Locale: lead.locale ?? "fr",
