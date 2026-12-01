@@ -8,6 +8,41 @@ import { Resend } from "resend";
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
+// Acknowledgement sent to the visitor, in their language.
+// Fixed text only: never echo submitted fields, or the form becomes a relay for spam/phishing to any address.
+const ACK = {
+  fr: {
+    subject: "Nous avons bien reçu votre demande",
+    hello: "Bonjour,",
+    body: "Merci pour votre message. Notre équipe l'étudie et revient vers vous sous 24 h ouvrées.",
+    reply: "Vous pouvez répondre directement à cet email, ou nous écrire sur WhatsApp :",
+    sign: "L'équipe EasyDigIA",
+  },
+  en: {
+    subject: "We received your request",
+    hello: "Hello,",
+    body: "Thank you for your message. Our team is reviewing it and will get back to you within 24 business hours.",
+    reply: "You can reply directly to this email, or message us on WhatsApp:",
+    sign: "The EasyDigIA team",
+  },
+  ar: {
+    subject: "توصلنا بطلبك",
+    hello: "مرحبًا،",
+    body: "شكرًا على رسالتك. فريقنا يدرسها وسنعود إليك خلال 24 ساعة عمل.",
+    reply: "يمكنك الرد مباشرة على هذا البريد، أو مراسلتنا عبر واتساب:",
+    sign: "فريق EasyDigIA",
+  },
+};
+
+// At most one acknowledgement per address per 24 h (the lead just inserted counts as 1). Fails closed.
+async function ackAllowed(email: string) {
+  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const { count, error } = await getSupabaseAdmin()
+    .from("leads").select("id", { count: "exact", head: true })
+    .ilike("email", email).gte("created_at", since);
+  return !error && (count ?? 0) <= 1;
+}
+
 export async function POST(req: Request) {
   let body: unknown;
   try {
@@ -71,6 +106,30 @@ export async function POST(req: Request) {
       console.log("resend result", JSON.stringify(result));
     } catch (e) {
       console.error("email send failed", e);
+    }
+
+    try {
+      if (!(await ackAllowed(email))) throw new Error("ack skipped: already sent to this address in the last 24 h");
+      const t = ACK[parsed.data.locale];
+      const dir = parsed.data.locale === "ar" ? "rtl" : "ltr";
+      const { error: ackError } = await new Resend(resendKey).emails.send({
+        from: "EasyDigia <contact@easydigia.com>",
+        to: email,
+        replyTo: "contact@easydigia.com",
+        subject: t.subject,
+        html: `
+          <div dir="${dir}" style="font-family:sans-serif;max-width:600px;margin:0 auto;background:#0A0B10;color:#F5F6FA;padding:32px;border-radius:12px">
+            <p style="color:#8FD400;font-size:12px;font-weight:700;letter-spacing:1px;margin:0 0 16px;text-transform:uppercase">EasyDigIA</p>
+            <h1 style="font-size:22px;font-weight:800;margin:0 0 12px;line-height:1.3">${t.hello}</h1>
+            <p style="color:#9BA1B0;font-size:15px;line-height:1.7;margin:0 0 20px">${t.body}</p>
+            <p style="color:#9BA1B0;font-size:14px;line-height:1.7;margin:0 0 16px">${t.reply}</p>
+            <a href="https://wa.me/212781995665" style="display:inline-block;background:#8FD400;color:#0A0B10;font-weight:700;font-size:14px;padding:12px 24px;border-radius:8px;text-decoration:none">WhatsApp →</a>
+            <p style="color:#9BA1B0;font-size:12px;margin:24px 0 0">${t.sign}<br/>contact@easydigia.com · +212 781 995 665</p>
+          </div>`,
+      });
+      if (ackError) console.error("ack email failed", ackError);
+    } catch (e) {
+      console.error("ack email failed", e);
     }
   } else {
     console.warn("RESEND_API_KEY manquant");
