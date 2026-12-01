@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
-import { isFormationLead } from "@/lib/leadSchema";
+import { isFormationLead, leadCategory } from "@/lib/leadSchema";
 
 type Lead = {
   id: string;
@@ -37,6 +37,7 @@ const CATEGORIES = [
   { value: "all", label: "Tous les leads" },
   { value: "services", label: "Leads services" },
   { value: "formation", label: "Leads formation" },
+  { value: "skills", label: "Leads skills" },
 ] as const;
 type Category = (typeof CATEGORIES)[number]["value"];
 
@@ -60,17 +61,16 @@ export default function AdminDashboard() {
     })();
   }, []);
 
-  const formationCount = useMemo(() => leads.filter((l) => isFormationLead(l.service)).length, [leads]);
-  const catCounts: Record<Category, number> = {
-    all: leads.length,
-    formation: formationCount,
-    services: leads.length - formationCount,
-  };
+  const catCounts = useMemo(() => {
+    const c: Record<Category, number> = { all: leads.length, services: 0, formation: 0, skills: 0 };
+    for (const l of leads) c[leadCategory(l.service)]++;
+    return c;
+  }, [leads]);
   const scoped = useMemo(
     () =>
       category === "all"
         ? leads
-        : leads.filter((l) => isFormationLead(l.service) === (category === "formation")),
+        : leads.filter((l) => leadCategory(l.service) === category),
     [leads, category]
   );
 

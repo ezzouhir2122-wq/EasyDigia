@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
 import type { QuoteData } from "@/lib/quote-pdf";
 import { waLink } from "@/lib/whatsapp";
-import { isFormationLead } from "@/lib/leadSchema";
+import { leadCategory } from "@/lib/leadSchema";
 
 type Lead = {
   id: string;
@@ -112,7 +112,7 @@ export default function AdminLeads() {
   const [selected, setSelected] = useState<Lead | null>(null);
   const [filter, setFilter] = useState("all");
   const [sectorFilter, setSectorFilter] = useState("all");
-  const [catFilter, setCatFilter] = useState<"all" | "services" | "formation">("all");
+  const [catFilter, setCatFilter] = useState<"all" | "services" | "formation" | "skills">("all");
   const [replyOpen, setReplyOpen] = useState(false);
   const [replySubject, setReplySubject] = useState("");
   const [replyMessage, setReplyMessage] = useState("");
@@ -284,9 +284,9 @@ export default function AdminLeads() {
   const filtered = leads.filter((l) =>
     (filter === "all" || (l.status ?? "new") === filter) &&
     (sectorFilter === "all" || (l.sector ?? "") === sectorFilter) &&
-    (catFilter === "all" || isFormationLead(l.service) === (catFilter === "formation"))
+    (catFilter === "all" || leadCategory(l.service) === catFilter)
   );
-  const formationCount = leads.filter((l) => isFormationLead(l.service)).length;
+  const catCount = (c: string) => leads.filter((l) => leadCategory(l.service) === c).length;
   const quoteTotal = quoteDraft?.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0) ?? 0;
 
   const counts: Record<string, number> = { all: leads.length };
@@ -351,8 +351,9 @@ export default function AdminLeads() {
           <span className="mr-1 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Catégorie</span>
           {([
             { value: "all", label: "Toutes", n: leads.length },
-            { value: "services", label: "Services", n: leads.length - formationCount },
-            { value: "formation", label: "Formation", n: formationCount },
+            { value: "services", label: "Services", n: catCount("services") },
+            { value: "formation", label: "Formation", n: catCount("formation") },
+            { value: "skills", label: "Skills", n: catCount("skills") },
           ] as const).map((c) => (
             <button
               key={c.value}
