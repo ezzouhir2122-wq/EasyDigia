@@ -340,6 +340,21 @@
       "successSub": "Les 2 PDF ont été envoyés en pièce jointe à",
       "spam": "Pas reçu d'ici 2 minutes ? Regardez dans vos spams."
     },
+    "skills": {
+      "kicker": "Guide gratuit",
+      "title": "Mes skills Claude Code",
+      "sub": "La liste des plugins et skills Claude Code que nous utilisons chez EasyDigIA (méthode, design, Blog, SEO, sécurité…), avec le rôle de chacun et le lien pour l'installer. Remplissez le formulaire : le PDF vous est envoyé par email.",
+      "name": "Nom",
+      "email": "Email",
+      "phone": "Téléphone",
+      "company": "Entreprise",
+      "submit": "Recevoir le guide par email →",
+      "sending": "Envoi en cours…",
+      "error": "Une erreur est survenue. Réessayez ou contactez-nous.",
+      "successTitle": "C'est envoyé ! Vérifiez votre boîte email",
+      "successSub": "Le guide a été envoyé en pièce jointe à",
+      "spam": "Pas reçu d'ici 2 minutes ? Regardez dans vos spams."
+    },
     "items": [
       {
         "title": "Créez votre premier agent IA",
