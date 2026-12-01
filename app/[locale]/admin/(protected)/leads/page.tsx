@@ -300,7 +300,7 @@ export default function AdminLeads() {
     <div className="min-h-screen bg-[#0A0B10] text-[#F5F6FA]">
       <AdminNav locale={locale} active="leads" />
       <div className="p-6">
-      <div className="mx-auto max-w-[1100px]">
+      <div className="mx-auto max-w-[1680px]">
 
         {/* Header */}
         <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
@@ -330,12 +330,14 @@ export default function AdminLeads() {
         </div>
 
         {/* Filtres */}
-        <div className="mb-5 flex flex-wrap gap-2">
+        <div className="mb-6 space-y-3 rounded-[18px] border border-white/10 bg-[#12141C] p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="w-[90px] shrink-0 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Statut</span>
           {[{ value: "all", label: "Tous" }, ...STATUSES].map((s) => (
             <button
               key={s.value}
               onClick={() => setFilter(s.value)}
-              className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition ${
+              className={`rounded-full px-3 py-1 text-[12px] font-medium transition ${
                 filter === s.value
                   ? "bg-[#8FD400]/15 text-[#C6FF00] ring-1 ring-[#8FD400]/40"
                   : "border border-white/10 text-[#AEB4C2] hover:border-white/20"
@@ -347,8 +349,8 @@ export default function AdminLeads() {
         </div>
 
         {/* Catégorie : services vs formation */}
-        <div className="mb-5 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Catégorie</span>
+        <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
+          <span className="w-[90px] shrink-0 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Catégorie</span>
           {([
             { value: "all", label: "Toutes", n: leads.length },
             { value: "services", label: "Services", n: catCount("services") },
@@ -372,8 +374,8 @@ export default function AdminLeads() {
 
         {/* Filtres par activité / niche */}
         {sectorList.length > 0 && (
-          <div className="mb-5 flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Activité</span>
+          <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
+            <span className="w-[90px] shrink-0 text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">Activité</span>
             <button
               onClick={() => setSectorFilter("all")}
               className={`rounded-full px-3 py-1 text-[12px] font-medium transition ${
@@ -397,25 +399,26 @@ export default function AdminLeads() {
             ))}
           </div>
         )}
+        </div>
 
-        <div className="flex gap-5 max-lg:flex-col">
+        <div className="flex gap-5 max-xl:flex-col">
 
           {/* Table */}
-          <div className="flex-1 overflow-hidden rounded-[18px] border border-white/10 bg-[#12141C]">
+          <div className="min-w-0 flex-1 overflow-hidden rounded-[18px] border border-white/10 bg-[#12141C]">
             {loading ? (
               <div className="p-8 text-center text-[14px] text-[#AEB4C2]">Chargement…</div>
             ) : filtered.length === 0 ? (
               <div className="p-8 text-center text-[14px] text-[#AEB4C2]">Aucun lead pour ce filtre.</div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-[13.5px]">
+                <table className="w-full border-collapse whitespace-nowrap text-[13.5px]">
                   <thead>
                     <tr className="border-b border-white/[0.07] text-left text-[11px] uppercase tracking-[0.08em] text-[#AEB4C2]">
                       <th className="px-5 py-3.5">Nom</th>
                       <th className="px-4 py-3.5 max-md:hidden">Email</th>
-                      <th className="px-4 py-3.5 max-lg:hidden">Société</th>
+                      <th className="px-4 py-3.5 max-md:hidden">Société</th>
                       <th className="px-4 py-3.5 max-sm:hidden">Activité</th>
-                      <th className="px-4 py-3.5 max-lg:hidden">Ville</th>
+                      <th className="px-4 py-3.5 max-md:hidden">Ville</th>
                       <th className="px-4 py-3.5 max-md:hidden">Téléphone</th>
                       <th className="px-4 py-3.5 max-sm:hidden">Date</th>
                       <th className="px-4 py-3.5">Statut</th>
@@ -435,13 +438,13 @@ export default function AdminLeads() {
                       >
                         <td className="px-5 py-3.5 font-medium text-[#F5F6FA]">{lead.name}</td>
                         <td className="px-4 py-3.5 text-[#AEB4C2] max-md:hidden">{lead.email || "—"}</td>
-                        <td className="px-4 py-3.5 text-[#AEB4C2] max-lg:hidden">{lead.company ?? "—"}</td>
+                        <td className="px-4 py-3.5 text-[#AEB4C2] max-md:hidden">{lead.company ?? "—"}</td>
                         <td className="px-4 py-3.5 max-sm:hidden">
                           {lead.sector
                             ? <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${sectorColor(lead.sector)}`}>{lead.sector}</span>
                             : <span className="text-[#AEB4C2]">—</span>}
                         </td>
-                        <td className="px-4 py-3.5 text-[#AEB4C2] max-lg:hidden">{lead.city ?? "—"}</td>
+                        <td className="px-4 py-3.5 text-[#AEB4C2] max-md:hidden">{lead.city ?? "—"}</td>
                         <td className="px-4 py-3.5 whitespace-nowrap text-[#AEB4C2] max-md:hidden">
                           {lead.phone ? <a href={`tel:${lead.phone}`} onClick={(e) => e.stopPropagation()} className="hover:text-[#C6FF00]">{lead.phone}</a> : "—"}
                           {waLink(lead) && (
@@ -477,7 +480,7 @@ export default function AdminLeads() {
 
           {/* Détail */}
           {selected && (
-            <div className="w-full lg:w-[340px] shrink-0 rounded-[18px] border border-white/10 bg-[#12141C] p-6">
+            <div className="w-full xl:w-[340px] shrink-0 rounded-[18px] border border-white/10 bg-[#12141C] p-6">
               <div className="mb-4 flex items-start justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#8FD400]/15 text-[18px] font-bold text-[#8FD400]">
                   {selected.name[0].toUpperCase()}
