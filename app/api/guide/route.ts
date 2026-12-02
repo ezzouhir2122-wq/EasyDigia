@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { city, sector } from "@/lib/leadSchema";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { savePdfLeadToAirtable } from "@/lib/airtable";
 import { Resend } from "resend";
@@ -10,7 +11,9 @@ const guideSchema = z.object({
   name: z.string().min(1),
   company: z.string().min(1),
   email: z.string().email(),
-  phone: z.string().min(1),
+  phone: z.string().trim().min(6).max(30).regex(/^[0-9+()\s-]*$/),
+  city,
+  sector,
 });
 
 export async function POST(req: Request) {
@@ -26,7 +29,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "validation" }, { status: 400 });
   }
 
-  const { name, company, email, phone } = parsed.data;
+  const { name, company, email, phone, city: ville, sector: activite } = parsed.data;
 
   // Save to Supabase leads table
   try {
@@ -35,6 +38,9 @@ export async function POST(req: Request) {
       name,
       email,
       company,
+      phone,
+      city: ville,
+      sector: activite,
       service: "Guide IA",
       message: `Téléchargement Guide IA\nTéléphone : ${phone}`,
       locale: "fr",

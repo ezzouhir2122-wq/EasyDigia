@@ -1,6 +1,7 @@
 "use client";
 import { Icon } from "@/components/Icon";
 import { useEffect, useState } from "react";
+import { LeadExtraFields } from "@/components/LeadExtraFields";
 
 export function LeadMagnetModal() {
   const [open, setOpen] = useState(false);
@@ -19,8 +20,9 @@ export function LeadMagnetModal() {
     setOpen(false);
   }
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const fd = new FormData(e.currentTarget);
     setStatus("loading");
     try {
       const res = await fetch("/api/lead", {
@@ -29,6 +31,10 @@ export function LeadMagnetModal() {
         body: JSON.stringify({
           name,
           email,
+          phone: String(fd.get("phone") || ""),
+          company: String(fd.get("company") || ""),
+          city: String(fd.get("city") || ""),
+          sector: String(fd.get("sector") || ""),
           service: "Guide PDF",
           message: "Téléchargement guide PDF — 5 automatisations PME",
           locale: "fr",
@@ -103,6 +109,9 @@ export function LeadMagnetModal() {
                 required
                 className="rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder-[#AEB4C2]/60 outline-none transition focus:border-[#8FD400]/40 focus:bg-white/[0.06]"
               />
+              <input name="phone" type="tel" required minLength={6} maxLength={30} pattern="[0-9+\(\)\s\-]*" placeholder="Téléphone (+212 6XX XXX XXX)" className="rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder-[#AEB4C2]/60 outline-none transition focus:border-[#8FD400]/40 focus:bg-white/[0.06]" />
+              <input name="company" type="text" required maxLength={120} placeholder="Votre entreprise" className="rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder-[#AEB4C2]/60 outline-none transition focus:border-[#8FD400]/40 focus:bg-white/[0.06]" />
+              <LeadExtraFields label="grid gap-1.5 text-[12px] text-[#AEB4C2]" field="w-full rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder-[#AEB4C2]/60 outline-none transition focus:border-[#8FD400]/40" />
               <button
                 type="submit"
                 disabled={status === "loading"}

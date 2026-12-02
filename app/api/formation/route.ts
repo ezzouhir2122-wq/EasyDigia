@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { city, sector } from "@/lib/leadSchema";
 import { Resend } from "resend";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { savePdfLeadToAirtable } from "@/lib/airtable";
@@ -39,7 +40,9 @@ const schema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email(),
   phone: z.string().trim().min(6).max(30).regex(/^[0-9+()\s-]*$/),
-  company: z.string().trim().max(120).optional(),
+  company: z.string().trim().min(1).max(120),
+  city,
+  sector,
   locale: z.enum(["fr", "en", "ar"]).default("fr"),
   kit: z.enum(["formation", "skills"]).default("formation"),
 });
@@ -58,12 +61,12 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ ok: false, error: "validation" }, { status: 400 });
   }
-  const { name, email, phone, company, locale } = parsed.data;
+  const { name, email, phone, company, city: ville, sector: activite, locale } = parsed.data;
   const kit = KITS[parsed.data.kit];
 
   try {
     const { error } = await getSupabaseAdmin().from("leads").insert({
-      name, email, phone, company, locale,
+      name, email, phone, company, locale, city: ville, sector: activite,
       service: kit.service,
       message: kit.message,
     });

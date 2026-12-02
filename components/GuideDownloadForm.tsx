@@ -2,6 +2,7 @@
 
 import { Icon } from "@/components/Icon";
 import { useState } from "react";
+import { LeadExtraFields } from "@/components/LeadExtraFields";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -9,15 +10,16 @@ export function GuideDownloadForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "" });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const fd = new FormData(e.currentTarget);
     setStatus("loading");
 
     try {
       const res = await fetch("/api/guide", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, city: String(fd.get("city") || ""), sector: String(fd.get("sector") || "") }),
       });
       const data = await res.json() as { ok: boolean };
       if (!data.ok) throw new Error("api error");
@@ -101,6 +103,10 @@ export function GuideDownloadForm() {
             className="w-full rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-ink placeholder:text-muted/50 outline-none transition focus:border-brand/50 focus:bg-white/[0.06]"
           />
         </div>
+        <LeadExtraFields
+          label="grid gap-1.5 text-[12px] font-medium text-muted"
+          field="w-full rounded-[10px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[14px] text-ink placeholder:text-muted/50 outline-none transition focus:border-brand/50 focus:bg-white/[0.06]"
+        />
       </div>
 
       {status === "error" && (

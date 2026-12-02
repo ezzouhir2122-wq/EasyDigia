@@ -1,6 +1,7 @@
 "use client";
 import { Icon } from "@/components/Icon";
 import { useState } from "react";
+import { LeadExtraFields } from "@/components/LeadExtraFields";
 import { useLocale, useTranslations } from "next-intl";
 
 export function FormationDownloadForm({ kit = "formation" }: { kit?: "formation" | "skills" }) {
@@ -23,6 +24,8 @@ export function FormationDownloadForm({ kit = "formation" }: { kit?: "formation"
           email: to,
           phone: String(form.get("phone") || ""),
           company: String(form.get("company") || ""),
+          city: String(form.get("city") || ""),
+          sector: String(form.get("sector") || ""),
           locale,
           kit,
         }),
@@ -83,9 +86,10 @@ export function FormationDownloadForm({ kit = "formation" }: { kit?: "formation"
           />
         </label>
         <label className="grid gap-1.5 text-[13px] text-[#AEB4C2]">
-          {t("company")}
-          <input name="company" maxLength={120} autoComplete="organization" className={field} />
+          <span>{t("company")} <span className="text-[#8FD400]">*</span></span>
+          <input name="company" required maxLength={120} autoComplete="organization" className={field} />
         </label>
+        <LeadExtraFields field={field} label="grid gap-1.5 text-[13px] text-[#AEB4C2]" />
       </div>
       <button
         type="submit"
