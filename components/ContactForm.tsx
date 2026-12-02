@@ -1,6 +1,7 @@
 "use client";
 import { Icon } from "@/components/Icon";
 import { useState } from "react";
+import { LeadExtraFields } from "@/components/LeadExtraFields";
 import { useLocale, useTranslations } from "next-intl";
 
 export function ContactForm() {
@@ -18,6 +19,8 @@ export function ContactForm() {
       email: String(form.get("email") || ""),
       phone: String(form.get("phone") || ""),
       company: String(form.get("company") || ""),
+      city: String(form.get("city") || ""),
+      sector: String(form.get("sector") || ""),
       service: String(form.get("service") || ""),
       message: String(form.get("message") || ""),
       quoteRequested: form.get("quoteRequested") === "on",
@@ -53,28 +56,29 @@ export function ContactForm() {
     <form onSubmit={onSubmit} className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-[14px] text-muted">
-          {t("name")} <span className="text-brand">*</span>
+          <span>{t("name")} <span className="text-brand">*</span></span>
           <input name="name" required className={field} />
         </label>
         <label className="grid gap-1.5 text-[14px] text-muted">
-          {t("email")} <span className="text-brand">*</span>
+          <span>{t("email")} <span className="text-brand">*</span></span>
           <input name="email" type="email" required className={field} />
         </label>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-[14px] text-muted">
-          {t("phone")}
-          <input name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} pattern="[0-9+\(\)\s\-]*" placeholder="+212 6XX XXX XXX" className={field} />
+          <span>{t("phone")} <span className="text-brand">*</span></span>
+          <input name="phone" type="tel" required minLength={6} autoComplete="tel" inputMode="tel" maxLength={30} pattern="[0-9+\(\)\s\-]*" placeholder="+212 6XX XXX XXX" className={field} />
         </label>
         <label className="grid gap-1.5 text-[14px] text-muted">
-          {t("company")}
-          <input name="company" className={field} />
+          <span>{t("company")} <span className="text-brand">*</span></span>
+          <input name="company" required maxLength={120} className={field} />
         </label>
+        <LeadExtraFields field={field} label="grid gap-1.5 text-[14px] text-muted" />
       </div>
       <label className="grid gap-1.5 text-[14px] text-muted">
-        {t("service")}
-        <select name="service" defaultValue="" className={`${field} bg-base [color-scheme:dark] [&>option]:bg-base [&>option]:text-ink`}>
-          <option value="">{t("servicePlaceholder")}</option>
+        <span>{t("service")} <span className="text-brand">*</span></span>
+        <select name="service" required defaultValue="" className={`${field} bg-base [color-scheme:dark] [&>option]:bg-base [&>option]:text-ink`}>
+          <option value="" disabled>{t("servicePlaceholder")}</option>
           {services.map((s) => (
             <option key={s.title} value={s.title}>{s.title}</option>
           ))}
@@ -82,7 +86,7 @@ export function ContactForm() {
         </select>
       </label>
       <label className="grid gap-1.5 text-[14px] text-muted">
-        {t("message")} <span className="text-brand">*</span>
+        <span>{t("message")} <span className="text-brand">*</span></span>
         <textarea name="message" required rows={4} className={field} />
       </label>
       <label className="flex items-start gap-3 rounded-[10px] border border-brand/20 bg-brand/[0.05] p-3 text-[13px] text-muted">
